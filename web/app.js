@@ -108,6 +108,20 @@ const productos = [
     { sku: "PG-PSU-750G", nombre: "Fuente de Poder 750W 80+ Gold Modular", categoria: "Componentes PC", precio: 450000, stock: 9, imagen: "img/fuente-750w-gold.jpg", etiqueta: "750W Gold", specs: ["Certificación 80 Plus Gold de alta eficiencia", "Cables modulares para mejor flujo de aire", "Protecciones eléctricas completas para tu PC"] },
     { sku: "PG-GAB-ATX1", nombre: "Gabinete / Chasis Gamer ATX Vidrio Templado", categoria: "Componentes PC", precio: 310000, stock: 8, imagen: "img/gabinete-atx-rgb.jpg", etiqueta: "ATX RGB", specs: ["Panel lateral de vidrio templado", "Soporte para placas ATX / Micro-ATX y GPUs largas", "Excelente ventilación frontal para componentes gamer"] },
 
+    // Juegos seleccionados y recientes
+    { sku: "PG-JUE-PS7", nombre: "Uncharted: Colección Legado de los Ladrones", categoria: "Juegos en Oferta", precio: 145000, stock: 15, imagen: "img/uncharted.jpg", etiqueta: "PS5 Collection", specs: ["Incluye Uncharted 4 y El Legado Perdido remasterizados", "Modos de rendimiento y fidelidad visual", "Tiempos de carga casi instantáneos"] },
+    { sku: "PG-JUE-PS8", nombre: "Marvel's Spider-Man 2", categoria: "Juegos en Oferta", precio: 229000, stock: 11, imagen: "img/spider2.jpg", etiqueta: "Edición Destacada", specs: ["Juega con Peter Parker y Miles Morales", "Nuevos trajes, habilidades y viaje rápido instantáneo", "Funciones completas del control DualSense"] },
+    { sku: "PG-JUE-XB3", nombre: "Gears 5", categoria: "Juegos en Oferta", precio: 115000, stock: 18, imagen: "img/gears5.jpg", etiqueta: "Xbox Acción", specs: ["Campaña intensa, Horda y Versus multijugador", "Optimizado para Xbox Series X|S y PC", "Cooperativo local y en línea"] },
+    { sku: "PG-JUE-XB4", nombre: "Gears of War: E-Day", categoria: "Juegos en Oferta", precio: 249000, stock: 10, imagen: "img/gears-eday.jpg", etiqueta: "Edición Especial", specs: ["Regreso a los orígenes del Día de la Emergencia", "Acción en tercera persona de nueva generación", "Ideal para fans de la franquicia Gears"] },
+    { sku: "PG-JUE-GTA6", nombre: "Grand Theft Auto VI", categoria: "Juegos en Oferta", precio: 289000, stock: 20, imagen: "img/gta6.jpg", etiqueta: "Muy Esperado", specs: ["Mundo abierto en el estado de Leonida", "Nueva generación de detalle y narrativa", "Reserva y edición destacada del catálogo"] },
+    { sku: "PG-JUE-XB5", nombre: "Senua's Saga: Hellblade II", categoria: "Juegos en Oferta", precio: 179000, stock: 9, imagen: "img/hellblade2.jpg", etiqueta: "Aventura Oscura", specs: ["Ambientación cinematográfica y sonido envolvente", "Historia intensa y combate visceral", "Optimizado para Xbox Series X|S"] },
+    { sku: "PG-JUE-RE9", nombre: "Resident Evil 9", categoria: "Juegos en Oferta", precio: 259000, stock: 12, imagen: "img/re9.jpg", etiqueta: "Survival Horror", specs: ["Nueva entrega de terror y supervivencia", "Atmósfera tensa y gráficos de nueva generación", "Imprescindible para fans del survival horror"] },
+    { sku: "PG-JUE-XB6", nombre: "Starfield", categoria: "Juegos en Oferta", precio: 189000, stock: 13, imagen: "img/caratula-halo.jpg", etiqueta: "RPG Espacial", specs: ["Explora sistemas estelares, planetas y naves", "Creación de personajes y misiones de facción", "Gran libertad de exploración y aventura"] },
+    { sku: "PG-JUE-ER1", nombre: "Elden Ring: Shadow of the Erdtree Edition", categoria: "Juegos en Oferta", precio: 219000, stock: 10, imagen: "img/elden-ring.jpg", etiqueta: "GOTY Edition", specs: ["Juego base más expansión Shadow of the Erdtree", "Mundo abierto desafiante con jefes memorables", "Amplia variedad de armas, hechizos y builds"] },
+    { sku: "PG-JUE-WUK1", nombre: "Black Myth: Wukong", categoria: "Juegos en Oferta", precio: 225000, stock: 11, imagen: "img/wukong.jpg", etiqueta: "Acción RPG", specs: ["Inspirado en Viaje al Oeste con combate ágil", "Jefes épicos y transformaciones especiales", "Gran apartado visual en consolas y PC"] },
+    { sku: "PG-JUE-HL1", nombre: "Hogwarts Legacy", categoria: "Juegos en Oferta", precio: 169000, stock: 14, imagen: "img/hogwarts.jpg", etiqueta: "Mundo Mágico", specs: ["Explora Hogwarts y sus alrededores en mundo abierto", "Aprende hechizos, pociones y monta escobas", "Historia original en el universo mágico"] },
+    { sku: "PG-JUE-FC25", nombre: "EA Sports FC 25", categoria: "Juegos en Oferta", precio: 199000, stock: 17, imagen: "img/fc25.jpg", etiqueta: "Deportes", specs: ["Modos Carrera, Ultimate Team y clubes", "Plantillas y competiciones de fútbol", "Ideal para partidas locales y en línea"] },
+
     // Controles Xbox y PlayStation (ediciones y colaboraciones)
     { sku: "PG-CTL-XCOL1", nombre: "Control Xbox Inalámbrico Edición Colaboración Starfield / Space", categoria: "Controles", precio: 360000, stock: 12, imagen: "img/ctrl-xbox-starfield.jpg", etiqueta: "Colab Starfield", specs: ["Conexión inalámbrica Xbox y Bluetooth para PC/móvil", "Diseño temático de colaboración especial", "Gatillos texturizados y botón compartir"] },
     { sku: "PG-CTL-XCOL2", nombre: "Control Xbox Inalámbrico Edición Colaboración Camo / Retro", categoria: "Controles", precio: 340000, stock: 10, imagen: "img/ctrl-xbox-camo.jpg", etiqueta: "Edición Camo", specs: ["Compatible con Xbox Series X|S, Xbox One y Windows", "Agarre antideslizante y puerto USB-C", "Batería AA o paquete recargable"] },
@@ -286,3 +300,40 @@ document.getElementById("form-pedido").addEventListener("submit", (e) => {
 
 renderCatalogo();
 renderCarrito();
+
+
+function renderVitrinaEspeciales() {
+  const cont = document.getElementById("vitrina-grid");
+  if (!cont || typeof productos === "undefined") return;
+
+  const skusDestacados = [
+    "PG-JUE-GTA6", "PG-JUE-PS8", "PG-JUE-XB4", "PG-JUE-RE9",
+    "PG-JUE-ER1", "PG-JUE-WUK1", "PG-JUE-PS3", "PG-JUE-PS4"
+  ];
+  let lista = productos.filter(p => skusDestacados.includes(p.sku));
+  if (lista.length < 4) {
+    lista = productos.filter(p => p.categoria === "Juegos en Oferta" || /edici[oó]n|special|pro|oled|gold/i.test(p.nombre)).slice(0, 6);
+  } else {
+    lista = lista.slice(0, 6);
+  }
+
+  cont.innerHTML = lista.map(p => `
+    <article class="vitrina-card">
+      <img src="${p.imagen}" alt="${p.nombre}" loading="lazy" onerror="this.onerror=null;this.src='img/ps5.jpg';">
+      <div class="vitrina-body">
+        <span class="vitrina-tag">${p.etiqueta || p.categoria}</span>
+        <h3 class="vitrina-title">${p.nombre}</h3>
+        <div class="vitrina-price">$${Number(p.precio).toLocaleString("es-CO")} COP</div>
+        <div class="vitrina-actions">
+          <button type="button" class="btn-secondary" onclick="verDetalle('${p.sku}')">Detalles</button>
+          <button type="button" class="btn-primary" onclick="agregarAlCarrito('${p.sku}')">Agregar</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+document.addEventListener("DOMContentLoaded", renderVitrinaEspeciales);
+if (document.readyState !== "loading") {
+  renderVitrinaEspeciales();
+}
