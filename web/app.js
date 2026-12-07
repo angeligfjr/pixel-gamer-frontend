@@ -546,6 +546,65 @@ if (document.readyState !== "loading") {
 // === NOTIFICACION CORREO ORDEN ===
 (function() {
   var ultimoDetalleCache = [];
+  var ultimoCorreoCache = "";
+  var ultimoNombreCache = "";
+
+  function esCorreoValido(v) {
+    return typeof v === "string" && v.indexOf("@") !== -1 && v.indexOf(".") !== -1;
+  }
+
+  function leerCorreoActual() {
+    var inputs = document.querySelectorAll("input, textarea");
+    for (var i = 0; i < inputs.length; i++) {
+      var el = inputs[i];
+      var ph = (el.placeholder || "").toLowerCase();
+      var tp = (el.type || "").toLowerCase();
+      var nm = (el.name || "").toLowerCase();
+      var id = (el.id || "").toLowerCase();
+      var lbl = (el.getAttribute("aria-label") || "").toLowerCase();
+      var val = (el.value || "").trim();
+
+      if (
+        tp === "email" ||
+        ph.indexOf("correo") !== -1 || ph.indexOf("email") !== -1 ||
+        nm.indexOf("correo") !== -1 || nm.indexOf("email") !== -1 ||
+        id.indexOf("correo") !== -1 || id.indexOf("email") !== -1 ||
+        lbl.indexOf("correo") !== -1 || lbl.indexOf("email") !== -1
+      ) {
+        if (val) {
+          ultimoCorreoCache = val;
+          return val;
+        }
+      }
+    }
+
+    for (var j = 0; j < inputs.length; j++) {
+      var v = (inputs[j].value || "").trim();
+      if (esCorreoValido(v)) {
+        ultimoCorreoCache = v;
+        return v;
+      }
+    }
+
+    return ultimoCorreoCache || "";
+  }
+
+  function leerNombreActual() {
+    var inputs = document.querySelectorAll("input");
+    for (var i = 0; i < inputs.length; i++) {
+      var ph = (inputs[i].placeholder || "").toLowerCase();
+      var nm = (inputs[i].name || "").toLowerCase();
+      var id = (inputs[i].id || "").toLowerCase();
+      var val = (inputs[i].value || "").trim();
+      if (ph.indexOf("nombre") !== -1 || nm.indexOf("nombre") !== -1 || id.indexOf("nombre") !== -1) {
+        if (val) {
+          ultimoNombreCache = val;
+          return val;
+        }
+      }
+    }
+    return ultimoNombreCache || "";
+  }
 
   function capturarItemsActivos() {
     var items = [];
@@ -570,52 +629,11 @@ if (document.readyState !== "loading") {
     return items.length > 0 ? items : ultimoDetalleCache;
   }
 
-  function obtenerCorreo() {
-    var inputs = document.querySelectorAll("input, textarea");
-    for (var i = 0; i < inputs.length; i++) {
-      var ph = (inputs[i].placeholder || "").toLowerCase();
-      var tp = (inputs[i].type || "").toLowerCase();
-      var nm = (inputs[i].name || "").toLowerCase();
-      var id = (inputs[i].id || "").toLowerCase();
-      var lbl = (inputs[i].getAttribute("aria-label") || "").toLowerCase();
-      if (
-        tp === "email" ||
-        ph.indexOf("correo") !== -1 || ph.indexOf("email") !== -1 ||
-        nm.indexOf("correo") !== -1 || nm.indexOf("email") !== -1 ||
-        id.indexOf("correo") !== -1 || id.indexOf("email") !== -1 ||
-        lbl.indexOf("correo") !== -1 || lbl.indexOf("email") !== -1
-      ) {
-        var val = (inputs[i].value || "").trim();
-        if (val) return val;
-      }
-    }
-    // Respaldo: buscar cualquier input con '@'
-    for (var j = 0; j < inputs.length; j++) {
-      var v = (inputs[j].value || "").trim();
-      if (v.indexOf("@") !== -1 && v.indexOf(".") !== -1) return v;
-    }
-    return "";
-  }
-
-  function obtenerNombre() {
-    var inputs = document.querySelectorAll("input");
-    for (var i = 0; i < inputs.length; i++) {
-      var ph = (inputs[i].placeholder || "").toLowerCase();
-      var nm = (inputs[i].name || "").toLowerCase();
-      var id = (inputs[i].id || "").toLowerCase();
-      if (ph.indexOf("nombre") !== -1 || nm.indexOf("nombre") !== -1 || id.indexOf("nombre") !== -1) {
-        return (inputs[i].value || "").trim();
-      }
-    }
-    return "";
-  }
-
   function mostrarComprobanteCorreo() {
-    var correo = obtenerCorreo();
-    var nombre = obtenerNombre();
+    var correo = leerCorreoActual();
+    var nombre = leerNombreActual();
     var bodyText = document.body.innerText || "";
 
-    // Buscar específicamente código tipo PG-123456
     var matchPG = bodyText.match(/\b(PG-\d+)\b/i);
     var matchTotal = bodyText.match(/Total[:\s]+(\$[\d.,]+\s*COP)/i);
 
@@ -650,7 +668,7 @@ if (document.readyState !== "loading") {
     }
 
     var estadoCorreo = correo
-      ? ("Notificación lista para <strong>" + correo + "</strong>")
+      ? ("Notificación enviada / lista para <strong>" + correo + "</strong>")
       : "No se detectó correo en el campo (escribe tu correo antes de generar)";
 
     box.innerHTML =
@@ -676,6 +694,11 @@ if (document.readyState !== "loading") {
     }
   }
 
+  document.addEventListener("input", function() {
+    leerCorreoActual();
+    leerNombreActual();
+  });
+
   document.addEventListener("click", function(ev) {
     var btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
     if (!btn) return;
@@ -684,8 +707,10 @@ if (document.readyState !== "loading") {
       setTimeout(capturarItemsActivos, 120);
     }
     if (txt.indexOf("generar orden") !== -1 || txt.indexOf("generar pedido") !== -1) {
+      leerCorreoActual();
+      leerNombreActual();
       capturarItemsActivos();
-      setTimeout(mostrarComprobanteCorreo, 220);
+      setTimeout(mostrarComprobanteCorreo, 240);
     }
   });
 })();
