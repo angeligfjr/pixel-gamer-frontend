@@ -542,3 +542,163 @@ a[style*="background"] {
   border-color: #5ec8ff !important;
 }
 /* === FIN MITAD AZUL CLARO MITAD VERDE XBOX === */
+
+/* === HERO ENEBA PG === */
+.pg-hero-eneba {
+  display: grid;
+  grid-template-columns: 1.85fr 1fr;
+  gap: 14px;
+  margin: 18px auto 22px;
+}
+.pg-hero-main {
+  min-height: 270px;
+  padding: 28px;
+  border-radius: 16px;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(94, 200, 255, 0.28);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+}
+.pg-hero-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(94, 200, 255, 0.14);
+  color: #5ec8ff;
+  border: 1px solid rgba(94, 200, 255, 0.45);
+}
+.pg-hero-title {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.6vw, 2.15rem);
+  line-height: 1.15;
+  max-width: 24ch;
+  color: #f5f7fa;
+}
+.pg-hero-desc {
+  margin: 0;
+  max-width: 52ch;
+  color: #c7d2e2;
+  font-size: 0.95rem;
+}
+.pg-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+.pg-cta-primary {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #107c10, #38d942);
+  color: #061208;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+.pg-cta-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+.pg-cta-secondary {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(94, 200, 255, 0.55);
+  background: rgba(94, 200, 255, 0.1);
+  color: #5ec8ff;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+.pg-cta-secondary:hover {
+  transform: translateY(-2px);
+  background: rgba(94, 200, 255, 0.2);
+}
+.pg-hero-sides {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.pg-side-card {
+  position: relative;
+  min-height: 270px;
+  padding: 14px 12px;
+  border-radius: 14px;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.pg-side-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.65);
+}
+.pg-side-blue:hover {
+  border-color: #5ec8ff;
+}
+.pg-side-green:hover {
+  border-color: #38d942;
+}
+.pg-side-dual:hover {
+  border-color: #5ec8ff;
+}
+.pg-side-pill {
+  align-self: flex-start;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(94, 200, 255, 0.2);
+  color: #5ec8ff;
+  border: 1px solid rgba(94, 200, 255, 0.45);
+}
+.pg-side-green .pg-side-pill {
+  background: rgba(56, 217, 66, 0.2);
+  color: #38d942;
+  border-color: rgba(56, 217, 66, 0.45);
+}
+.pg-side-card strong {
+  font-size: 0.96rem;
+  line-height: 1.2;
+}
+.pg-side-card small {
+  color: #b7c4d6;
+  font-size: 0.78rem;
+}
+@media (max-width: 1024px) {
+  .pg-hero-eneba {
+    grid-template-columns: 1fr;
+  }
+  .pg-hero-sides {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .pg-side-card {
+    min-height: 185px;
+  }
+}
+@media (max-width: 640px) {
+  .pg-hero-sides {
+    grid-template-columns: 1fr;
+  }
+  .pg-side-card {
+    min-height: 120px;
+  }
+}
+/* === FIN HERO ENEBA PG === */
