@@ -326,16 +326,16 @@ header::after {
 
 /* === PALETA PS XBOX PG === */
 :root {
-  --pg-bg: #080d14;
-  --pg-surface: #111824;
-  --pg-surface-2: #172130;
-  --pg-border: rgba(56, 217, 66, 0.18);
-  --pg-ps-deep: #00439c;
-  --pg-ps-real: #006fcd;
+  --pg-bg: #050608;
+  --pg-surface: #0e1117;
+  --pg-surface-2: #141922;
+  --pg-border: rgba(94, 200, 255, 0.2);
+  --pg-blue-light: #5ec8ff;
+  --pg-blue-soft: #8ad8ff;
   --pg-xb-green: #107c10;
   --pg-xb-bright: #38d942;
-  --pg-text: #f3f6fa;
-  --pg-muted: #9aa7ba;
+  --pg-text: #f5f7fa;
+  --pg-muted: #a6b0bf;
 }
 
 body {
@@ -344,47 +344,47 @@ body {
 }
 
 header {
-  background: linear-gradient(90deg, rgba(8, 15, 26, 0.96), rgba(9, 28, 16, 0.96)) !important;
-  border-bottom: 1px solid rgba(56, 217, 66, 0.22) !important;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72) !important;
+  background: rgba(5, 6, 8, 0.94) !important;
+  border-bottom: 1px solid rgba(94, 200, 255, 0.18) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85) !important;
 }
 
 header::after {
-  background: linear-gradient(90deg, var(--pg-ps-deep) 0%, var(--pg-ps-real) 28%, var(--pg-xb-green) 58%, var(--pg-xb-bright) 100%) !important;
+  background: linear-gradient(90deg, var(--pg-blue-light) 0%, var(--pg-blue-soft) 35%, var(--pg-xb-green) 68%, var(--pg-xb-bright) 100%) !important;
   opacity: 0.95 !important;
 }
 
 header h1,
 .brand-title,
 .logo {
-  color: var(--pg-ps-real) !important;
+  color: var(--pg-blue-light) !important;
 }
 
 .pg-nav-link,
 .pg-nav-btn {
-  border-color: rgba(56, 217, 66, 0.25) !important;
-  background: rgba(16, 124, 16, 0.14) !important;
-  color: #edf7ef !important;
+  border-color: rgba(94, 200, 255, 0.25) !important;
+  background: rgba(94, 200, 255, 0.06) !important;
+  color: var(--pg-blue-soft) !important;
 }
 
 .pg-nav-link:hover,
 .pg-nav-btn:hover {
   border-color: var(--pg-xb-bright) !important;
-  background: linear-gradient(135deg, rgba(16, 124, 16, 0.45), rgba(0, 111, 205, 0.25)) !important;
+  background: rgba(16, 124, 16, 0.28) !important;
   color: #ffffff !important;
 }
 
 #vitrina-especiales.vitrina-especiales {
-  background: linear-gradient(135deg, rgba(16, 124, 16, 0.16), rgba(14, 20, 30, 0.97) 65%, rgba(0, 67, 156, 0.12)) !important;
-  border-color: rgba(56, 217, 66, 0.24) !important;
+  background: linear-gradient(135deg, rgba(16, 124, 16, 0.14), rgba(8, 10, 14, 0.98) 65%, rgba(94, 200, 255, 0.08)) !important;
+  border-color: rgba(94, 200, 255, 0.22) !important;
 }
 
 .vitrina-kicker {
-  color: var(--pg-xb-bright) !important;
+  color: var(--pg-blue-light) !important;
 }
 
 .vitrina-arrow:hover {
-  background: rgba(16, 124, 16, 0.38) !important;
+  background: rgba(16, 124, 16, 0.35) !important;
   border-color: var(--pg-xb-bright) !important;
 }
 
@@ -396,12 +396,12 @@ header h1,
 #vitrina-grid .vitrina-card:hover,
 #vitrina-grid .vitrina-card:focus-within {
   border-color: var(--pg-xb-bright) !important;
-  box-shadow: 0 14px 30px rgba(16, 124, 16, 0.28) !important;
+  box-shadow: 0 14px 30px rgba(16, 124, 16, 0.25) !important;
 }
 
 .vitrina-tag {
-  background: rgba(16, 124, 16, 0.22) !important;
-  color: var(--pg-xb-bright) !important;
+  background: rgba(94, 200, 255, 0.14) !important;
+  color: var(--pg-blue-light) !important;
 }
 
 .vitrina-price {
@@ -410,7 +410,7 @@ header h1,
 
 .vitrina-btn-buy {
   background: linear-gradient(135deg, var(--pg-xb-green), var(--pg-xb-bright)) !important;
-  color: #071309 !important;
+  color: #061208 !important;
   font-weight: 800 !important;
 }
 
@@ -419,12 +419,12 @@ header h1,
 }
 
 .vitrina-btn-detail {
-  border-color: rgba(0, 111, 205, 0.55) !important;
-  color: #e6f0ff !important;
+  border-color: rgba(94, 200, 255, 0.45) !important;
+  color: var(--pg-blue-soft) !important;
 }
 
 .vitrina-btn-detail:hover {
-  background: rgba(0, 67, 156, 0.28) !important;
-  border-color: var(--pg-ps-real) !important;
+  background: rgba(94, 200, 255, 0.12) !important;
+  border-color: var(--pg-blue-light) !important;
 }
 /* === FIN PALETA PS XBOX PG === */
