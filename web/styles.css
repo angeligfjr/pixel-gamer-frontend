@@ -545,14 +545,18 @@ a[style*="background"] {
 
 /* === HERO ENEBA PG === */
 .pg-hero-eneba {
+  width: min(97vw, 1840px) !important;
+  max-width: none !important;
+  margin: 16px auto 22px !important;
+  padding: 0 6px;
+  box-sizing: border-box;
   display: grid;
-  grid-template-columns: 1.85fr 1fr;
+  grid-template-columns: 1.9fr 1fr;
   gap: 14px;
-  margin: 18px auto 22px;
 }
 .pg-hero-main {
-  min-height: 270px;
-  padding: 28px;
+  min-height: 280px;
+  padding: 30px 34px;
   border-radius: 16px;
   background-size: cover;
   background-position: center;
@@ -576,16 +580,16 @@ a[style*="background"] {
 }
 .pg-hero-title {
   margin: 0;
-  font-size: clamp(1.45rem, 2.6vw, 2.15rem);
+  font-size: clamp(1.5rem, 2.7vw, 2.25rem);
   line-height: 1.15;
-  max-width: 24ch;
+  max-width: 26ch;
   color: #f5f7fa;
 }
 .pg-hero-desc {
   margin: 0;
-  max-width: 52ch;
+  max-width: 56ch;
   color: #c7d2e2;
-  font-size: 0.95rem;
+  font-size: 0.96rem;
 }
 .pg-hero-cta {
   display: flex;
@@ -630,7 +634,7 @@ a[style*="background"] {
 }
 .pg-side-card {
   position: relative;
-  min-height: 270px;
+  min-height: 280px;
   padding: 14px 12px;
   border-radius: 14px;
   background-size: cover;
@@ -675,7 +679,7 @@ a[style*="background"] {
   border-color: rgba(56, 217, 66, 0.45);
 }
 .pg-side-card strong {
-  font-size: 0.96rem;
+  font-size: 0.98rem;
   line-height: 1.2;
 }
 .pg-side-card small {
@@ -684,13 +688,14 @@ a[style*="background"] {
 }
 @media (max-width: 1024px) {
   .pg-hero-eneba {
+    width: 98vw !important;
     grid-template-columns: 1fr;
   }
   .pg-hero-sides {
     grid-template-columns: repeat(3, 1fr);
   }
   .pg-side-card {
-    min-height: 185px;
+    min-height: 190px;
   }
 }
 @media (max-width: 640px) {
@@ -698,7 +703,7 @@ a[style*="background"] {
     grid-template-columns: 1fr;
   }
   .pg-side-card {
-    min-height: 120px;
+    min-height: 125px;
   }
 }
 /* === FIN HERO ENEBA PG === */
