@@ -308,29 +308,49 @@ function renderVitrinaEspeciales() {
 
   const skusDestacados = [
     "PG-JUE-GTA6", "PG-JUE-PS8", "PG-JUE-XB4", "PG-JUE-RE9",
-    "PG-JUE-ER1", "PG-JUE-WUK1", "PG-JUE-PS3", "PG-JUE-PS4"
+    "PG-JUE-ER1", "PG-JUE-WUK1", "PG-JUE-PS3", "PG-JUE-PS4",
+    "PG-JUE-PS5", "PG-JUE-XB3", "PG-JUE-XB5", "PG-JUE-HL1", "PG-JUE-FC25"
   ];
   let lista = productos.filter(p => skusDestacados.includes(p.sku));
   if (lista.length < 4) {
-    lista = productos.filter(p => p.categoria === "Juegos en Oferta" || /edici[oó]n|special|pro|oled|gold/i.test(p.nombre)).slice(0, 6);
-  } else {
-    lista = lista.slice(0, 6);
+    lista = productos.filter(p => p.categoria === "Juegos en Oferta" || /edici[oó]n|special|pro|oled|gold/i.test(p.nombre)).slice(0, 10);
   }
 
   cont.innerHTML = lista.map(p => `
-    <article class="vitrina-card">
+    <article class="vitrina-card" tabindex="0">
       <img src="${p.imagen}" alt="${p.nombre}" loading="lazy" onerror="this.onerror=null;this.src='img/ps5.jpg';">
       <div class="vitrina-body">
         <span class="vitrina-tag">${p.etiqueta || p.categoria}</span>
         <h3 class="vitrina-title">${p.nombre}</h3>
         <div class="vitrina-price">$${Number(p.precio).toLocaleString("es-CO")} COP</div>
         <div class="vitrina-actions">
-          <button type="button" class="btn-secondary" onclick="verDetalle('${p.sku}')">Detalles</button>
-          <button type="button" class="btn-primary" onclick="agregarAlCarrito('${p.sku}')">Agregar</button>
+          <button type="button" class="vitrina-btn-buy" onclick="agregarAlCarrito('${p.sku}')">Añadir al carrito</button>
+          <button type="button" class="vitrina-btn-detail" onclick="verDetalle('${p.sku}')">Ver detalles</button>
         </div>
       </div>
     </article>
   `).join("");
+
+  const prevBtn = document.getElementById("vitrina-prev");
+  const nextBtn = document.getElementById("vitrina-next");
+  if (prevBtn && !prevBtn.dataset.bound) {
+    prevBtn.dataset.bound = "1";
+    prevBtn.addEventListener("click", () => {
+      cont.scrollBy({ left: -520, behavior: "smooth" });
+    });
+  }
+  if (nextBtn && !nextBtn.dataset.bound) {
+    nextBtn.dataset.bound = "1";
+    nextBtn.addEventListener("click", () => {
+      cont.scrollBy({ left: 520, behavior: "smooth" });
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", renderVitrinaEspeciales);
+if (document.readyState !== "loading") {
+  renderVitrinaEspeciales();
+}
 }
 
 document.addEventListener("DOMContentLoaded", renderVitrinaEspeciales);
