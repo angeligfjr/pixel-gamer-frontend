@@ -323,3 +323,107 @@ header::after {
   }
 }
 /* === FIN BARRA SUPERIOR PG === */
+
+/* === PALETA AZUL MORADO PG === */
+:root {
+  --pg-bg: #0d1021;
+  --pg-surface: #161b33;
+  --pg-surface-2: #1d2444;
+  --pg-border: rgba(138, 156, 255, 0.2);
+  --pg-purple: #7c5dfa;
+  --pg-blue: #5b8cff;
+  --pg-sky: #68b5ff;
+  --pg-lavender: #b8a9ff;
+  --pg-text: #f3f5ff;
+  --pg-muted: #a8b2d6;
+}
+
+body {
+  background-color: var(--pg-bg) !important;
+  color: var(--pg-text) !important;
+}
+
+header {
+  background: linear-gradient(90deg, rgba(16, 20, 42, 0.94), rgba(28, 22, 56, 0.94)) !important;
+  border-bottom: 1px solid var(--pg-border) !important;
+  box-shadow: 0 10px 28px rgba(6, 9, 24, 0.65) !important;
+}
+
+header::after {
+  background: linear-gradient(90deg, #5b8cff 0%, #8b6eff 55%, #a88bfa 100%) !important;
+  opacity: 0.95 !important;
+}
+
+header h1,
+.brand-title,
+.logo {
+  color: #cfd6ff !important;
+}
+
+.pg-nav-link,
+.pg-nav-btn {
+  border-color: rgba(138, 156, 255, 0.24) !important;
+  background: rgba(91, 140, 255, 0.08) !important;
+  color: #e6ebff !important;
+}
+
+.pg-nav-link:hover,
+.pg-nav-btn:hover {
+  border-color: var(--pg-lavender) !important;
+  background: linear-gradient(135deg, rgba(124, 93, 250, 0.35), rgba(91, 140, 255, 0.35)) !important;
+  color: #ffffff !important;
+}
+
+#vitrina-especiales.vitrina-especiales {
+  background: linear-gradient(135deg, rgba(124, 93, 250, 0.18), rgba(20, 27, 56, 0.96)) !important;
+  border-color: rgba(138, 156, 255, 0.24) !important;
+}
+
+.vitrina-kicker {
+  color: var(--pg-lavender) !important;
+}
+
+.vitrina-arrow:hover {
+  background: rgba(124, 93, 250, 0.32) !important;
+  border-color: var(--pg-sky) !important;
+}
+
+#vitrina-grid .vitrina-card {
+  background: var(--pg-surface) !important;
+  border-color: var(--pg-border) !important;
+}
+
+#vitrina-grid .vitrina-card:hover,
+#vitrina-grid .vitrina-card:focus-within {
+  border-color: var(--pg-sky) !important;
+  box-shadow: 0 14px 30px rgba(24, 34, 82, 0.75) !important;
+}
+
+.vitrina-tag {
+  background: rgba(104, 181, 255, 0.16) !important;
+  color: var(--pg-sky) !important;
+}
+
+.vitrina-price {
+  color: #c8b8ff !important;
+}
+
+.vitrina-btn-buy {
+  background: linear-gradient(135deg, var(--pg-purple), var(--pg-blue)) !important;
+  color: #ffffff !important;
+}
+
+.vitrina-btn-buy:hover {
+  filter: brightness(1.1);
+}
+
+.vitrina-btn-detail {
+  border-color: rgba(184, 169, 255, 0.35) !important;
+  color: #e6ebff !important;
+}
+
+.vitrina-btn-detail:hover {
+  background: rgba(124, 93, 250, 0.18) !important;
+  border-color: var(--pg-lavender) !important;
+}
+/* === FIN PALETA AZUL MORADO PG === */
