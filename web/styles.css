@@ -542,3 +542,29 @@ a[style*="background"] {
   border-color: #5ec8ff !important;
 }
 /* === FIN MITAD AZUL CLARO MITAD VERDE XBOX === */
+
+/* === BANNER IMAGEN PUNTA A PUNTA === */
+.pg-banner-img {
+  width: 100%;
+  max-width: none;
+  margin: 0 0 22px 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.pg-banner-frame {
+  width: 100%;
+  height: clamp(145px, 19vw, 235px);
+  overflow: hidden;
+  border-top: 1px solid rgba(94, 200, 255, 0.25);
+  border-bottom: 1px solid rgba(56, 217, 66, 0.28);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
+  background: #050608;
+}
+.pg-banner-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+/* === FIN BANNER IMAGEN PUNTA A PUNTA === */
