@@ -39,8 +39,8 @@ function tarjetaMembresia(tipo) {
 
 const productos = [
     // Membresías
-    { sku: "PG-MEM-XGP", nombre: "Xbox Game Pass Ultimate (3 Meses)", categoria: "Membresías", precio: 135000, stock: 50, imagen: tarjetaMembresia("xbox"), respaldo: "img/xbox-series.jpg", etiqueta: "Logo Blanco / Verde", specs: ["Tarjeta digital Xbox Game Pass Ultimate", "Acceso en Xbox Series X|S, Xbox One y PC", "Incluye EA Play y multijugador online"] },
-    { sku: "PG-MEM-PSP", nombre: "PlayStation Plus Deluxe / Extra (3 Meses)", categoria: "Membresías", precio: 145000, stock: 45, imagen: tarjetaMembresia("ps"), respaldo: "img/ps5.jpg", etiqueta: "PS Plus", specs: ["Suscripción PlayStation Plus para PS5 y PS4", "Catálogo de juegos descargables y pruebas", "Juego online y guardado en la nube"] },
+    { sku: "PG-MEM-XGP", nombre: "Xbox Game Pass Ultimate (3 Meses)", categoria: "Membresías", precio: 135000, stock: 50, imagen: "img/mem-xbox-gp.jpg", respaldo: "img/xbox-series.jpg", etiqueta: "Logo Blanco / Verde", specs: ["Tarjeta digital Xbox Game Pass Ultimate", "Acceso en Xbox Series X|S, Xbox One y PC", "Incluye EA Play y multijugador online"] },
+    { sku: "PG-MEM-PSP", nombre: "PlayStation Plus Deluxe / Extra (3 Meses)", categoria: "Membresías", precio: 145000, stock: 45, imagen: "img/mem-ps-plus.jpg", respaldo: "img/ps5.jpg", etiqueta: "PS Plus", specs: ["Suscripción PlayStation Plus para PS5 y PS4", "Catálogo de juegos descargables y pruebas", "Juego online y guardado en la nube"] },
 
     // Consolas PlayStation
     { sku: "PG-CON-PS5", nombre: "Consola PlayStation 5 (Edición Disco / Slim)", categoria: "Consolas", precio: 2550000, stock: 7, imagen: "img/ps5.jpg", respaldo: "img/ps4.jpg", etiqueta: "PS5", specs: ["SSD ultrarrápido de 1TB", "Soporte 4K hasta 120Hz y Ray Tracing", "Control inalámbrico DualSense"] },
