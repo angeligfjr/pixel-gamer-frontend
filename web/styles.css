@@ -326,16 +326,16 @@ header::after {
 
 /* === PALETA PS XBOX PG === */
 :root {
-  --pg-bg: #09111e;
-  --pg-surface: #101c30;
-  --pg-surface-2: #162642;
-  --pg-border: rgba(56, 162, 255, 0.22);
-  --pg-ps-blue: #0070d1;
-  --pg-ps-light: #4db2ff;
+  --pg-bg: #080d14;
+  --pg-surface: #111824;
+  --pg-surface-2: #172130;
+  --pg-border: rgba(56, 217, 66, 0.18);
+  --pg-ps-deep: #00439c;
+  --pg-ps-real: #006fcd;
   --pg-xb-green: #107c10;
-  --pg-xb-light: #42e04b;
-  --pg-text: #f2f7ff;
-  --pg-muted: #a5b8d4;
+  --pg-xb-bright: #38d942;
+  --pg-text: #f3f6fa;
+  --pg-muted: #9aa7ba;
 }
 
 body {
@@ -344,86 +344,87 @@ body {
 }
 
 header {
-  background: linear-gradient(90deg, rgba(9, 22, 46, 0.95), rgba(10, 34, 38, 0.95)) !important;
-  border-bottom: 1px solid rgba(77, 178, 255, 0.25) !important;
-  box-shadow: 0 10px 28px rgba(4, 10, 22, 0.7) !important;
+  background: linear-gradient(90deg, rgba(8, 15, 26, 0.96), rgba(9, 28, 16, 0.96)) !important;
+  border-bottom: 1px solid rgba(56, 217, 66, 0.22) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72) !important;
 }
 
 header::after {
-  background: linear-gradient(90deg, #0070d1 0%, #4db2ff 48%, #107c10 75%, #42e04b 100%) !important;
+  background: linear-gradient(90deg, var(--pg-ps-deep) 0%, var(--pg-ps-real) 28%, var(--pg-xb-green) 58%, var(--pg-xb-bright) 100%) !important;
   opacity: 0.95 !important;
 }
 
 header h1,
 .brand-title,
 .logo {
-  color: #6bc2ff !important;
+  color: var(--pg-ps-real) !important;
 }
 
 .pg-nav-link,
 .pg-nav-btn {
-  border-color: rgba(77, 178, 255, 0.28) !important;
-  background: rgba(0, 112, 209, 0.12) !important;
-  color: #eaf4ff !important;
+  border-color: rgba(56, 217, 66, 0.25) !important;
+  background: rgba(16, 124, 16, 0.14) !important;
+  color: #edf7ef !important;
 }
 
 .pg-nav-link:hover,
 .pg-nav-btn:hover {
-  border-color: var(--pg-xb-light) !important;
-  background: linear-gradient(135deg, rgba(0, 112, 209, 0.4), rgba(16, 124, 16, 0.42)) !important;
+  border-color: var(--pg-xb-bright) !important;
+  background: linear-gradient(135deg, rgba(16, 124, 16, 0.45), rgba(0, 111, 205, 0.25)) !important;
   color: #ffffff !important;
 }
 
 #vitrina-especiales.vitrina-especiales {
-  background: linear-gradient(135deg, rgba(0, 112, 209, 0.16), rgba(16, 124, 16, 0.14) 65%, rgba(12, 22, 40, 0.96)) !important;
-  border-color: rgba(77, 178, 255, 0.26) !important;
+  background: linear-gradient(135deg, rgba(16, 124, 16, 0.16), rgba(14, 20, 30, 0.97) 65%, rgba(0, 67, 156, 0.12)) !important;
+  border-color: rgba(56, 217, 66, 0.24) !important;
 }
 
 .vitrina-kicker {
-  color: var(--pg-xb-light) !important;
+  color: var(--pg-xb-bright) !important;
 }
 
 .vitrina-arrow:hover {
-  background: rgba(16, 124, 16, 0.35) !important;
-  border-color: var(--pg-xb-light) !important;
+  background: rgba(16, 124, 16, 0.38) !important;
+  border-color: var(--pg-xb-bright) !important;
 }
 
 #vitrina-grid .vitrina-card {
   background: var(--pg-surface) !important;
-  border-color: var(--pg-border) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
 }
 
 #vitrina-grid .vitrina-card:hover,
 #vitrina-grid .vitrina-card:focus-within {
-  border-color: var(--pg-xb-light) !important;
-  box-shadow: 0 14px 30px rgba(10, 46, 36, 0.72) !important;
+  border-color: var(--pg-xb-bright) !important;
+  box-shadow: 0 14px 30px rgba(16, 124, 16, 0.28) !important;
 }
 
 .vitrina-tag {
-  background: rgba(77, 178, 255, 0.16) !important;
-  color: var(--pg-ps-light) !important;
+  background: rgba(16, 124, 16, 0.22) !important;
+  color: var(--pg-xb-bright) !important;
 }
 
 .vitrina-price {
-  color: var(--pg-xb-light) !important;
+  color: var(--pg-xb-bright) !important;
 }
 
 .vitrina-btn-buy {
-  background: linear-gradient(135deg, var(--pg-xb-green), #28b832) !important;
-  color: #ffffff !important;
+  background: linear-gradient(135deg, var(--pg-xb-green), var(--pg-xb-bright)) !important;
+  color: #071309 !important;
+  font-weight: 800 !important;
 }
 
 .vitrina-btn-buy:hover {
-  filter: brightness(1.1);
+  filter: brightness(1.08);
 }
 
 .vitrina-btn-detail {
-  border-color: rgba(77, 178, 255, 0.42) !important;
-  color: #e6f2ff !important;
+  border-color: rgba(0, 111, 205, 0.55) !important;
+  color: #e6f0ff !important;
 }
 
 .vitrina-btn-detail:hover {
-  background: rgba(0, 112, 209, 0.24) !important;
-  border-color: var(--pg-ps-light) !important;
+  background: rgba(0, 67, 156, 0.28) !important;
+  border-color: var(--pg-ps-real) !important;
 }
 /* === FIN PALETA PS XBOX PG === */
