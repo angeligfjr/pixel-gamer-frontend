@@ -379,3 +379,50 @@ if (document.readyState !== "loading") {
   }
 })();
 // === FIN CARRUSEL ENEBA FLECHAS ===
+
+// === ATAJOS BARRA SUPERIOR ===
+(function() {
+  function vincularAtajosHeader() {
+    var botones = document.querySelectorAll("[data-cat-jump]");
+    botones.forEach(function(btn) {
+      if (btn.dataset.jumpBound) return;
+      btn.dataset.jumpBound = "1";
+      btn.addEventListener("click", function() {
+        var cat = btn.getAttribute("data-cat-jump");
+        var selectCat = document.querySelector('select[id*="cat" i], select[id*="categoria" i], #filtro-categoria, #categoriaSelect');
+        if (!selectCat) {
+          var selects = document.querySelectorAll("select");
+          if (selects.length > 0) selectCat = selects[0];
+        }
+        if (selectCat && cat && cat !== "all") {
+          var opciones = Array.from(selectCat.options);
+          var match = opciones.find(function(o) {
+            return o.value.toLowerCase().indexOf(cat.toLowerCase()) !== -1 ||
+                   o.text.toLowerCase().indexOf(cat.toLowerCase()) !== -1;
+          });
+          if (match) {
+            selectCat.value = match.value;
+            selectCat.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        } else if (selectCat && cat === "all") {
+          var primera = selectCat.options[0];
+          if (primera) {
+            selectCat.value = primera.value;
+            selectCat.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+        }
+        var destino = document.getElementById("catalogo-seccion") || document.querySelector("main");
+        if (destino) {
+          destino.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", vincularAtajosHeader);
+  } else {
+    vincularAtajosHeader();
+  }
+})();
+// === FIN ATAJOS BARRA SUPERIOR ===
