@@ -542,3 +542,120 @@ if (document.readyState !== "loading") {
   }
 })();
 // === FIN OFERTAS PRECIO ANTERIOR Y DESCUENTO ===
+
+// === NOTIFICACION CORREO ORDEN ===
+(function() {
+  function obtenerCorreo() {
+    var inputs = document.querySelectorAll("input");
+    for (var i = 0; i < inputs.length; i++) {
+      var ph = (inputs[i].placeholder || "").toLowerCase();
+      var tp = (inputs[i].type || "").toLowerCase();
+      var nm = (inputs[i].name || "").toLowerCase();
+      var id = (inputs[i].id || "").toLowerCase();
+      if (tp === "email" || ph.indexOf("correo") !== -1 || ph.indexOf("email") !== -1 || nm.indexOf("correo") !== -1 || id.indexOf("correo") !== -1) {
+        return (inputs[i].value || "").trim();
+      }
+    }
+    return "";
+  }
+
+  function obtenerNombre() {
+    var inputs = document.querySelectorAll("input");
+    for (var i = 0; i < inputs.length; i++) {
+      var ph = (inputs[i].placeholder || "").toLowerCase();
+      var nm = (inputs[i].name || "").toLowerCase();
+      var id = (inputs[i].id || "").toLowerCase();
+      if (ph.indexOf("nombre") !== -1 || nm.indexOf("nombre") !== -1 || id.indexOf("nombre") !== -1) {
+        return (inputs[i].value || "").trim();
+      }
+    }
+    return "";
+  }
+
+  function obtenerItemsCarrito() {
+    var items = [];
+    var filas = document.querySelectorAll("#carrito li, #carrito tr, .carrito-item, .cart-item, [class*='cart'] li, [class*='carrito'] li");
+    filas.forEach(function(el) {
+      var txt = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if (txt && txt.length > 2 && txt.toLowerCase().indexOf("vaciar") === -1 && txt.toLowerCase().indexOf("total") !== 0) {
+        items.push(txt);
+      }
+    });
+    return items;
+  }
+
+  function mostrarComprobanteCorreo() {
+    var correo = obtenerCorreo();
+    var nombre = obtenerNombre();
+    var bodyText = document.body.innerText || "";
+    var matchOrden = bodyText.match(/Orden\s+([A-Z0-9-]+)/i);
+    var matchTotal = bodyText.match(/Total[:\s]+(\$[\d.,]+\s*COP)/i);
+
+    if (!matchOrden && !correo) return;
+
+    var ordenCodigo = matchOrden ? matchOrden[1] : "PG-ORDEN";
+    var totalTexto = matchTotal ? matchTotal[1] : "Ver resumen";
+    var items = obtenerItemsCarrito();
+    var detalleArticulos = items.length ? items.join(" | ") : "Articulos seleccionados en el carrito";
+
+    var destino = correo || "sin correo ingresado";
+    var boxId = "pg-email-notificacion";
+    var box = document.getElementById(boxId);
+
+    if (!box) {
+      box = document.createElement("div");
+      box.id = boxId;
+      box.className = "pg-email-box";
+      var buttons = document.querySelectorAll("button");
+      var targetParent = null;
+      for (var i = 0; i < buttons.length; i++) {
+        if ((buttons[i].textContent || "").toLowerCase().indexOf("generar orden") !== -1) {
+          targetParent = buttons[i].parentElement;
+          break;
+        }
+      }
+      if (targetParent && targetParent.parentElement) {
+        targetParent.parentElement.appendChild(box);
+      } else {
+        document.body.appendChild(box);
+      }
+    }
+
+    var estadoCorreo = correo
+      ? ("Notificación preparada para <strong>" + correo + "</strong>")
+      : "Ingresa un correo electrónico para enviar el comprobante";
+
+    box.innerHTML =
+      "<div class='pg-email-title'>" + estadoCorreo + "</div>" +
+      "<div class='pg-email-line'><span>Orden:</span> <b>" + ordenCodigo + "</b>" + (nombre ? " — " + nombre : "") + "</div>" +
+      "<div class='pg-email-line'><span>Detalle:</span> " + detalleArticulos + "</div>" +
+      "<div class='pg-email-line'><span>Valor:</span> <b class='pg-email-total'>" + totalTexto + "</b></div>";
+
+    // Gancho listo para backend futuro (no rompe si no existe endpoint)
+    if (correo && window.fetch) {
+      try {
+        fetch("/api/notificar-orden", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            orden: ordenCodigo,
+            nombre: nombre,
+            correo: correo,
+            items: items,
+            total: totalTexto
+          })
+        }).catch(function() {});
+      } catch (e) {}
+    }
+  }
+
+  document.addEventListener("click", function(ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+    if (!btn) return;
+    var txt = (btn.textContent || "").toLowerCase();
+    if (txt.indexOf("generar orden") !== -1) {
+      setTimeout(mostrarComprobanteCorreo, 180);
+    }
+  });
+})();
+// === FIN NOTIFICACION CORREO ORDEN ===

@@ -607,3 +607,27 @@ html, body {
   border: 1px solid rgba(94, 200, 255, 0.4);
 }
 /* === FIN OFERTAS PRECIO ANTERIOR Y DESCUENTO === */
+
+/* === ESTILO NOTIFICACION CORREO === */
+.pg-email-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(94, 200, 255, 0.08);
+  border: 1px solid rgba(94, 200, 255, 0.35);
+  color: #e6edf5;
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+.pg-email-title {
+  color: #5ec8ff;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.pg-email-line span {
+  color: #9aa7b8;
+}
+.pg-email-total {
+  color: #38d942;
+}
+/* === FIN ESTILO NOTIFICACION CORREO === */
