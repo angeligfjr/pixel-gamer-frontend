@@ -3,21 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pixel Gamer & Tech | Tienda Tecnológica</title>
+    <title>Pixel Gamer & Tech | Hardware, Gaming y Servicios</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <header class="topbar">
         <div class="brand">
-            <h1>Pixel Gamer & Tech</h1>
-            <span>Computadores, Componentes, Periféricos y Servicios Digitales</span>
+            <h1>PIXEL GAMER & TECH</h1>
+            <span>Hardware Gamer, Componentes, Periféricos y Servicios Digitales</span>
         </div>
-        <div class="status-badge">Servidor Web Nginx | Docker Activo</div>
+        <div class="header-actions">
+            <span class="status-badge">Nginx + Docker Activo</span>
+            <button id="btn-abrir-carrito" class="btn-carrito">Carrito (<span id="contador-carrito">0</span>)</button>
+        </div>
     </header>
 
-    <main class="container">
+    <section class="hero">
+        <div class="hero-content">
+            <span class="tag-promo">NUEVA TEMPORADA GAMER</span>
+            <h2>Potencia tu setup con equipo real y soporte técnico</h2>
+            <p>Encuentra tarjetas gráficas, PCs armados, monitores de alta tasa de refresco, periféricos y membresías digitales con despacho rápido y garantía.</p>
+            <div class="hero-btns">
+                <a href="#catalogo-seccion" class="btn-primario">Explorar catálogo</a>
+                <a href="#servicios-seccion" class="btn-borde">Servicios técnicos</a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-box">
+                <strong>+8</strong>
+                <span>Productos en stock</span>
+            </div>
+            <div class="stat-box">
+                <strong>12 Meses</strong>
+                <span>Garantía en hardware</span>
+            </div>
+            <div class="stat-box">
+                <strong>24/7</strong>
+                <span>Servidor activo en Docker</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="beneficios">
+        <div class="ben-card">
+            <h3>Envíos a todo el país</h3>
+            <p>Despachos seguros con seguimiento desde nuestro almacén hasta tu ciudad.</p>
+        </div>
+        <div class="ben-card">
+            <h3>Componentes originales</h3>
+            <p>Hardware verificado y probado antes del despacho para evitar fallos en carga.</p>
+        </div>
+        <div class="ben-card">
+            <h3>Asesoría y ensamble</h3>
+            <p>Te ayudamos a elegir piezas compatibles para tu PC gamer o estación de trabajo.</p>
+        </div>
+    </section>
+
+    <main id="catalogo-seccion" class="container">
+        <div class="section-header">
+            <h2>Catálogo de Productos</h2>
+            <p>Haz clic en <strong>Ver detalles</strong> para revisar especificaciones o agrega directo a tu pedido.</p>
+        </div>
+
         <section class="controls">
-            <input type="text" id="buscador" placeholder="Buscar producto o SKU (ej. RTX 4060, Ryzen, Game Pass)...">
+            <input type="text" id="buscador" placeholder="Buscar por nombre o SKU (ej. RTX 4060, Ryzen, Monitor, Game Pass)...">
             <select id="filtro-categoria">
                 <option value="Todas">Todas las categorías</option>
                 <option value="Computadores">Computadores</option>
@@ -25,20 +74,67 @@
                 <option value="Periféricos">Periféricos</option>
                 <option value="Membresías y Software">Membresías y Software</option>
             </select>
+            <select id="ordenar-por">
+                <option value="defecto">Ordenar: Destacados</option>
+                <option value="precio-asc">Precio: Menor a mayor</option>
+                <option value="precio-desc">Precio: Mayor a menor</option>
+                <option value="stock-desc">Mayor disponibilidad</option>
+            </select>
         </section>
 
         <section id="catalogo" class="grid"></section>
 
-        <section class="pedido-panel">
-            <h2>Resumen de Pedido / Consulta de Inventario</h2>
-            <ul id="lista-pedido"></ul>
-            <p class="total">Total estimado: <strong id="total-pedido">$0 COP</strong></p>
-            <button id="btn-limpiar" class="btn-sec">Limpiar selección</button>
+        <section id="servicios-seccion" class="servicios-panel">
+            <h2>Servicios de Soporte y Armado</h2>
+            <div class="servicios-grid">
+                <article class="serv-card">
+                    <h3>Ensamble de PC Gamer a Medida</h3>
+                    <p>Armado limpio con gestión de cables, pruebas de estrés de temperatura y configuración inicial del sistema.</p>
+                </article>
+                <article class="serv-card">
+                    <h3>Mantenimiento Preventivo y Limpieza</h3>
+                    <p>Cambio de pasta térmica, limpieza de disipadores y ventiladores para mantener buen rendimiento y silencio.</p>
+                </article>
+                <article class="serv-card">
+                    <h3>Activación y Códigos Digitales</h3>
+                    <p>Entrega ágil de membresías y licencias digitales para consolas y PC.</p>
+                </article>
+            </div>
         </section>
     </main>
 
+    <!-- Modal de especificaciones -->
+    <div id="modal-detalle" class="modal oculto">
+        <div class="modal-box">
+            <button id="cerrar-modal" class="cerrar-x">&times;</button>
+            <div id="modal-contenido"></div>
+        </div>
+    </div>
+
+    <!-- Panel lateral del carrito y orden -->
+    <aside id="panel-carrito" class="carrito-drawer oculto">
+        <div class="carrito-head">
+            <h2>Tu Pedido</h2>
+            <button id="cerrar-carrito" class="cerrar-x">&times;</button>
+        </div>
+        <ul id="lista-pedido" class="lista-pedido"></ul>
+        <div class="resumen-compra">
+            <p class="total">Total a pagar: <strong id="total-pedido">$0 COP</strong></p>
+            <form id="form-pedido" class="form-pedido">
+                <input type="text" id="cliente-nombre" placeholder="Nombre completo" required>
+                <input type="email" id="cliente-correo" placeholder="Correo electrónico" required>
+                <input type="text" id="cliente-ciudad" placeholder="Ciudad (ej. Pamplona, Cúcuta)" required>
+                <div class="carrito-acciones">
+                    <button type="submit" class="btn-primario">Generar orden</button>
+                    <button type="button" id="btn-limpiar" class="btn-sec">Vaciar</button>
+                </div>
+            </form>
+            <div id="mensaje-orden" class="mensaje-orden oculto"></div>
+        </div>
+    </aside>
+
     <footer>
-        <p>Pixel Gamer & Tech — Proyecto Asignatura de Servidores | Instituto ISER, Pamplona</p>
+        <p>Pixel Gamer & Tech — Proyecto de Servidores | Ubuntu Server + Docker + PostgreSQL 17</p>
     </footer>
 
     <script src="app.js"></script>
