@@ -557,6 +557,9 @@ html, body {
   padding: 0 !important;
   box-sizing: border-box;
 }
+.pg-banner-footer {
+  margin: 28px 0 0 0 !important;
+}
 .pg-banner-frame {
   width: 100% !important;
   height: clamp(150px, 20vw, 240px);
