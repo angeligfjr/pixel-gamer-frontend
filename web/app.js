@@ -429,8 +429,15 @@ function initCarruselEneba() {
   }
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initCarruselEneba);
-} else {
+function arrancarInterfazPixelGamer() {
+  if (typeof renderCatalogo === "function") {
+    try { renderCatalogo(); } catch (e) { console.error(e); }
+  }
   initCarruselEneba();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", arrancarInterfazPixelGamer);
+} else {
+  arrancarInterfazPixelGamer();
 }
