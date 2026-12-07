@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="65%" stop-color="#0b111e"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" rx="18" fill="url(#bg)"/>
+  <rect x="20" y="20" width="560" height="320" rx="14" fill="none" stroke="#93c5fd" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="40" y="42" width="160" height="28" rx="6" fill="#09090b" fill-opacity="0.75"/>
+  <text x="52" y="61" fill="#93c5fd" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">PG-MB-Z790</text>
+  <text x="40" y="235" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="900">MOTHERBOARD Z790</text>
+  <text x="40" y="274" fill="#93c5fd" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">SOCKET LGA1700 • DDR5 OVERCLOCK</text>
+  <text x="40" y="314" fill="#d4d4d8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600">PIXEL GAMER &amp; TECH • CATALOGO OFICIAL</text>
+</svg>

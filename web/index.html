@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pixel Gamer & Tech | Hardware, Gaming y Servicios</title>
+    <title>Pixel Gamer & Tech | Consolas, Hardware, Membresías y Juegos</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <header class="topbar">
         <div class="brand">
             <h1>PIXEL GAMER & TECH</h1>
-            <span>Hardware Gamer, Componentes, Periféricos y Servicios Digitales</span>
+            <span>Consolas, Hardware PC, Periféricos, Membresías y Juegos en Oferta</span>
         </div>
         <div class="header-actions">
             <span class="status-badge">Nginx + Docker Activo</span>
@@ -20,87 +20,59 @@
 
     <section class="hero">
         <div class="hero-content">
-            <span class="tag-promo">NUEVA TEMPORADA GAMER</span>
-            <h2>Potencia tu setup con equipo real y soporte técnico</h2>
-            <p>Encuentra tarjetas gráficas, PCs armados, monitores de alta tasa de refresco, periféricos y membresías digitales con despacho rápido y garantía.</p>
+            <span class="tag-promo">CATÁLOGO EXTENDIDO • OFERTAS ACTIVAS</span>
+            <h2>Todo para tu setup PC y tu consola en un solo lugar</h2>
+            <p>Explora consolas PlayStation y Xbox, procesadores, tarjetas gráficas, motherboards, SSDs, monitores, periféricos, Game Pass, PS Plus y juegos con descuento.</p>
             <div class="hero-btns">
-                <a href="#catalogo-seccion" class="btn-primario">Explorar catálogo</a>
-                <a href="#servicios-seccion" class="btn-borde">Servicios técnicos</a>
+                <a href="#catalogo-seccion" class="btn-primario">Ver catálogo completo</a>
+                <button type="button" id="btn-solo-ofertas" class="btn-borde">Ver juegos en descuento</button>
             </div>
         </div>
         <div class="hero-stats">
             <div class="stat-box">
-                <strong>+8</strong>
-                <span>Productos en stock</span>
+                <strong>36+</strong>
+                <span>Productos listados</span>
             </div>
             <div class="stat-box">
-                <strong>12 Meses</strong>
-                <span>Garantía en hardware</span>
+                <strong>PS &amp; Xbox</strong>
+                <span>Consolas y membresías</span>
             </div>
             <div class="stat-box">
-                <strong>24/7</strong>
-                <span>Servidor activo en Docker</span>
+                <strong>PostgreSQL 17</strong>
+                <span>Base de datos activa</span>
             </div>
-        </div>
-    </section>
-
-    <section class="beneficios">
-        <div class="ben-card">
-            <h3>Envíos a todo el país</h3>
-            <p>Despachos seguros con seguimiento desde nuestro almacén hasta tu ciudad.</p>
-        </div>
-        <div class="ben-card">
-            <h3>Componentes originales</h3>
-            <p>Hardware verificado y probado antes del despacho para evitar fallos en carga.</p>
-        </div>
-        <div class="ben-card">
-            <h3>Asesoría y ensamble</h3>
-            <p>Te ayudamos a elegir piezas compatibles para tu PC gamer o estación de trabajo.</p>
         </div>
     </section>
 
     <main id="catalogo-seccion" class="container">
         <div class="section-header">
-            <h2>Catálogo de Productos</h2>
-            <p>Haz clic en <strong>Ver detalles</strong> para revisar especificaciones o agrega directo a tu pedido.</p>
+            <h2>Catálogo Oficial Pixel Gamer & Tech</h2>
+            <p>Filtra por categoría, busca por modelo o SKU, revisa especificaciones o agrega productos a tu carrito.</p>
         </div>
 
         <section class="controls">
-            <input type="text" id="buscador" placeholder="Buscar por nombre o SKU (ej. RTX 4060, Ryzen, Monitor, Game Pass)...">
+            <input type="text" id="buscador" placeholder="Buscar (ej. PS5, Series X, 360, RTX 4070, Ryzen 7, B550, Game Pass, PS Plus)...">
             <select id="filtro-categoria">
                 <option value="Todas">Todas las categorías</option>
-                <option value="Computadores">Computadores</option>
-                <option value="Componentes PC">Componentes PC</option>
+                <option value="Consolas">Consolas (PS &amp; Xbox)</option>
+                <option value="Procesadores">Procesadores (CPU)</option>
+                <option value="Tarjetas Gráficas">Tarjetas Gráficas (GPU)</option>
+                <option value="Motherboards">Motherboards</option>
+                <option value="Almacenamiento">Almacenamiento (SSD / HDD)</option>
+                <option value="Monitores">Monitores</option>
                 <option value="Periféricos">Periféricos</option>
-                <option value="Membresías y Software">Membresías y Software</option>
+                <option value="Membresías">Membresías (Game Pass / PS Plus)</option>
+                <option value="Juegos en Oferta">Juegos en Oferta (Xbox / PS)</option>
             </select>
             <select id="ordenar-por">
                 <option value="defecto">Ordenar: Destacados</option>
                 <option value="precio-asc">Precio: Menor a mayor</option>
                 <option value="precio-desc">Precio: Mayor a menor</option>
-                <option value="stock-desc">Mayor disponibilidad</option>
+                <option value="stock-desc">Mayor stock</option>
             </select>
         </section>
 
         <section id="catalogo" class="grid"></section>
-
-        <section id="servicios-seccion" class="servicios-panel">
-            <h2>Servicios de Soporte y Armado</h2>
-            <div class="servicios-grid">
-                <article class="serv-card">
-                    <h3>Ensamble de PC Gamer a Medida</h3>
-                    <p>Armado limpio con gestión de cables, pruebas de estrés de temperatura y configuración inicial del sistema.</p>
-                </article>
-                <article class="serv-card">
-                    <h3>Mantenimiento Preventivo y Limpieza</h3>
-                    <p>Cambio de pasta térmica, limpieza de disipadores y ventiladores para mantener buen rendimiento y silencio.</p>
-                </article>
-                <article class="serv-card">
-                    <h3>Activación y Códigos Digitales</h3>
-                    <p>Entrega ágil de membresías y licencias digitales para consolas y PC.</p>
-                </article>
-            </div>
-        </section>
     </main>
 
     <!-- Modal de especificaciones -->
@@ -111,7 +83,7 @@
         </div>
     </div>
 
-    <!-- Panel lateral del carrito y orden -->
+    <!-- Panel lateral del carrito -->
     <aside id="panel-carrito" class="carrito-drawer oculto">
         <div class="carrito-head">
             <h2>Tu Pedido</h2>
