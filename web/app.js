@@ -429,77 +429,108 @@ if (document.readyState !== "loading") {
 
 // === OFERTAS PRECIO ANTERIOR Y DESCUENTO ===
 (function() {
+  var aplicando = false;
+  var obs = null;
+
   function formatearCOP(num) {
     return "$" + Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " COP";
   }
 
   function aplicarPreciosOferta() {
-    var sec = document.getElementById("vitrina-especiales");
-    if (!sec) {
-      var headings = document.querySelectorAll("h1, h2, h3, h4");
-      for (var i = 0; i < headings.length; i++) {
-        if ((headings[i].textContent || "").indexOf("Ofertas y Ediciones Especiales") !== -1) {
-          sec = headings[i].closest("section") || headings[i].parentElement;
-          break;
+    if (aplicando) return;
+    aplicando = true;
+
+    try {
+      if (obs) obs.disconnect();
+
+      var sec = document.getElementById("vitrina-especiales");
+      if (!sec) {
+        var headings = document.querySelectorAll("h1, h2, h3, h4");
+        for (var i = 0; i < headings.length; i++) {
+          if ((headings[i].textContent || "").indexOf("Ofertas y Ediciones Especiales") !== -1) {
+            sec = headings[i].closest("section") || headings[i].parentElement;
+            break;
+          }
         }
+      }
+      if (!sec) return;
+
+      var candidatos = sec.querySelectorAll("article, .card, .producto, .item, [class*='card'], [class*='item'], div");
+      candidatos.forEach(function(el) {
+        if (el.dataset.pgPriceDone === "1") return;
+        if (el.querySelector(".pg-price-wrap")) {
+          el.dataset.pgPriceDone = "1";
+          return;
+        }
+
+        var nodos = el.querySelectorAll("p, span, strong, b, div, small");
+        for (var j = 0; j < nodos.length; j++) {
+          var n = nodos[j];
+          if (n.children.length > 0) continue;
+          if (n.closest(".pg-price-wrap")) continue;
+          var txt = (n.textContent || "").trim();
+          if (txt.indexOf("COP") !== -1 && txt.indexOf("$") !== -1 && txt.length < 35) {
+            var digitos = txt.replace(/[^0-9]/g, "");
+            var precioActual = parseInt(digitos, 10);
+            if (!precioActual || precioActual < 1000) continue;
+
+            var pct = 20;
+            var precioAnterior = Math.round((precioActual / (1 - pct / 100)) / 1000) * 1000;
+            if (precioAnterior <= precioActual) {
+              precioAnterior = precioActual + 40000;
+            }
+
+            var wrap = document.createElement("div");
+            wrap.className = "pg-price-wrap";
+
+            var oldEl = document.createElement("span");
+            oldEl.className = "pg-price-old";
+            oldEl.textContent = formatearCOP(precioAnterior);
+
+            var saleEl = document.createElement("span");
+            saleEl.className = "pg-price-sale";
+            saleEl.textContent = formatearCOP(precioActual);
+
+            var tagEl = document.createElement("span");
+            tagEl.className = "pg-discount-tag";
+            tagEl.textContent = "-" + pct + "%";
+
+            wrap.appendChild(oldEl);
+            wrap.appendChild(saleEl);
+            wrap.appendChild(tagEl);
+
+            n.replaceWith(wrap);
+            el.dataset.pgPriceDone = "1";
+            break;
+          }
+        }
+      });
+    } finally {
+      aplicando = false;
+      if (obs && document.body) {
+        obs.observe(document.body, { childList: true, subtree: true });
       }
     }
-    if (!sec) return;
+  }
 
-    var candidatos = sec.querySelectorAll("article, .card, .producto, .item, [class*='card'], [class*='item'], div");
-    candidatos.forEach(function(el) {
-      if (el.dataset.pgPriceDone === "1") return;
-      if (el.querySelector(".pg-price-wrap")) return;
-
-      // Buscar nodos de texto o elementos cortos que contengan COP y $
-      var nodos = el.querySelectorAll("p, span, strong, b, div, small");
-      for (var j = 0; j < nodos.length; j++) {
-        var n = nodos[j];
-        if (n.children.length > 0) continue;
-        var txt = (n.textContent || "").trim();
-        if (txt.indexOf("COP") !== -1 && txt.indexOf("$") !== -1 && txt.length < 35) {
-          var digitos = txt.replace(/[^0-9]/g, "");
-          var precioActual = parseInt(digitos, 10);
-          if (!precioActual || precioActual < 1000) continue;
-
-          // Precio anterior aproximado (+20% redondeado a miles) y descuento visible
-          var pct = 20;
-          var precioAnterior = Math.round((precioActual / (1 - pct / 100)) / 1000) * 1000;
-          if (precioAnterior <= precioActual) {
-            precioAnterior = precioActual + 40000;
-          }
-
-          var wrap = document.createElement("div");
-          wrap.className = "pg-price-wrap";
-
-          var oldEl = document.createElement("span");
-          oldEl.className = "pg-price-old";
-          oldEl.textContent = formatearCOP(precioAnterior);
-
-          var saleEl = document.createElement("span");
-          saleEl.className = "pg-price-sale";
-          saleEl.textContent = formatearCOP(precioActual);
-
-          var tagEl = document.createElement("span");
-          tagEl.className = "pg-discount-tag";
-          tagEl.textContent = "-" + pct + "%";
-
-          wrap.appendChild(oldEl);
-          wrap.appendChild(saleEl);
-          wrap.appendChild(tagEl);
-
-          n.replaceWith(wrap);
-          el.dataset.pgPriceDone = "1";
-          break;
-        }
-      }
-    });
+  var timer = null;
+  function programarActualizacion() {
+    if (aplicando) return;
+    clearTimeout(timer);
+    timer = setTimeout(aplicarPreciosOferta, 120);
   }
 
   function iniciarOfertas() {
     aplicarPreciosOferta();
-    var obs = new MutationObserver(function() {
-      aplicarPreciosOferta();
+    obs = new MutationObserver(function(mutations) {
+      if (aplicando) return;
+      for (var k = 0; k < mutations.length; k++) {
+        var target = mutations[k].target;
+        if (target && target.closest && target.closest(".pg-price-wrap")) {
+          return;
+        }
+      }
+      programarActualizacion();
     });
     obs.observe(document.body, { childList: true, subtree: true });
   }
