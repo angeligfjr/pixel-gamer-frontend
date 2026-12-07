@@ -562,8 +562,9 @@ html, body {
 }
 .pg-banner-frame {
   width: 100% !important;
-  height: clamp(150px, 20vw, 240px);
-  overflow: hidden;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible;
   border-top: 1px solid rgba(94, 200, 255, 0.25);
   border-bottom: 1px solid rgba(56, 217, 66, 0.28);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75);
@@ -571,10 +572,11 @@ html, body {
 }
 .pg-banner-frame img {
   width: 100% !important;
-  height: 100% !important;
+  height: auto !important;
+  max-height: none !important;
   max-width: none !important;
   display: block;
-  object-fit: cover;
-  object-position: center;
+  object-fit: contain !important;
+  object-position: center !important;
 }
 /* === FIN BANNER IMAGEN PUNTA A PUNTA === */
