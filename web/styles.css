@@ -324,18 +324,18 @@ header::after {
 }
 /* === FIN BARRA SUPERIOR PG === */
 
-/* === PALETA AZUL MORADO PG === */
+/* === PALETA PS XBOX PG === */
 :root {
-  --pg-bg: #0d1021;
-  --pg-surface: #161b33;
-  --pg-surface-2: #1d2444;
-  --pg-border: rgba(138, 156, 255, 0.2);
-  --pg-purple: #7c5dfa;
-  --pg-blue: #5b8cff;
-  --pg-sky: #68b5ff;
-  --pg-lavender: #b8a9ff;
-  --pg-text: #f3f5ff;
-  --pg-muted: #a8b2d6;
+  --pg-bg: #09111e;
+  --pg-surface: #101c30;
+  --pg-surface-2: #162642;
+  --pg-border: rgba(56, 162, 255, 0.22);
+  --pg-ps-blue: #0070d1;
+  --pg-ps-light: #4db2ff;
+  --pg-xb-green: #107c10;
+  --pg-xb-light: #42e04b;
+  --pg-text: #f2f7ff;
+  --pg-muted: #a5b8d4;
 }
 
 body {
@@ -344,48 +344,48 @@ body {
 }
 
 header {
-  background: linear-gradient(90deg, rgba(16, 20, 42, 0.94), rgba(28, 22, 56, 0.94)) !important;
-  border-bottom: 1px solid var(--pg-border) !important;
-  box-shadow: 0 10px 28px rgba(6, 9, 24, 0.65) !important;
+  background: linear-gradient(90deg, rgba(9, 22, 46, 0.95), rgba(10, 34, 38, 0.95)) !important;
+  border-bottom: 1px solid rgba(77, 178, 255, 0.25) !important;
+  box-shadow: 0 10px 28px rgba(4, 10, 22, 0.7) !important;
 }
 
 header::after {
-  background: linear-gradient(90deg, #5b8cff 0%, #8b6eff 55%, #a88bfa 100%) !important;
+  background: linear-gradient(90deg, #0070d1 0%, #4db2ff 48%, #107c10 75%, #42e04b 100%) !important;
   opacity: 0.95 !important;
 }
 
 header h1,
 .brand-title,
 .logo {
-  color: #cfd6ff !important;
+  color: #6bc2ff !important;
 }
 
 .pg-nav-link,
 .pg-nav-btn {
-  border-color: rgba(138, 156, 255, 0.24) !important;
-  background: rgba(91, 140, 255, 0.08) !important;
-  color: #e6ebff !important;
+  border-color: rgba(77, 178, 255, 0.28) !important;
+  background: rgba(0, 112, 209, 0.12) !important;
+  color: #eaf4ff !important;
 }
 
 .pg-nav-link:hover,
 .pg-nav-btn:hover {
-  border-color: var(--pg-lavender) !important;
-  background: linear-gradient(135deg, rgba(124, 93, 250, 0.35), rgba(91, 140, 255, 0.35)) !important;
+  border-color: var(--pg-xb-light) !important;
+  background: linear-gradient(135deg, rgba(0, 112, 209, 0.4), rgba(16, 124, 16, 0.42)) !important;
   color: #ffffff !important;
 }
 
 #vitrina-especiales.vitrina-especiales {
-  background: linear-gradient(135deg, rgba(124, 93, 250, 0.18), rgba(20, 27, 56, 0.96)) !important;
-  border-color: rgba(138, 156, 255, 0.24) !important;
+  background: linear-gradient(135deg, rgba(0, 112, 209, 0.16), rgba(16, 124, 16, 0.14) 65%, rgba(12, 22, 40, 0.96)) !important;
+  border-color: rgba(77, 178, 255, 0.26) !important;
 }
 
 .vitrina-kicker {
-  color: var(--pg-lavender) !important;
+  color: var(--pg-xb-light) !important;
 }
 
 .vitrina-arrow:hover {
-  background: rgba(124, 93, 250, 0.32) !important;
-  border-color: var(--pg-sky) !important;
+  background: rgba(16, 124, 16, 0.35) !important;
+  border-color: var(--pg-xb-light) !important;
 }
 
 #vitrina-grid .vitrina-card {
@@ -395,21 +395,21 @@ header h1,
 
 #vitrina-grid .vitrina-card:hover,
 #vitrina-grid .vitrina-card:focus-within {
-  border-color: var(--pg-sky) !important;
-  box-shadow: 0 14px 30px rgba(24, 34, 82, 0.75) !important;
+  border-color: var(--pg-xb-light) !important;
+  box-shadow: 0 14px 30px rgba(10, 46, 36, 0.72) !important;
 }
 
 .vitrina-tag {
-  background: rgba(104, 181, 255, 0.16) !important;
-  color: var(--pg-sky) !important;
+  background: rgba(77, 178, 255, 0.16) !important;
+  color: var(--pg-ps-light) !important;
 }
 
 .vitrina-price {
-  color: #c8b8ff !important;
+  color: var(--pg-xb-light) !important;
 }
 
 .vitrina-btn-buy {
-  background: linear-gradient(135deg, var(--pg-purple), var(--pg-blue)) !important;
+  background: linear-gradient(135deg, var(--pg-xb-green), #28b832) !important;
   color: #ffffff !important;
 }
 
@@ -418,12 +418,12 @@ header h1,
 }
 
 .vitrina-btn-detail {
-  border-color: rgba(184, 169, 255, 0.35) !important;
-  color: #e6ebff !important;
+  border-color: rgba(77, 178, 255, 0.42) !important;
+  color: #e6f2ff !important;
 }
 
 .vitrina-btn-detail:hover {
-  background: rgba(124, 93, 250, 0.18) !important;
-  border-color: var(--pg-lavender) !important;
+  background: rgba(0, 112, 209, 0.24) !important;
+  border-color: var(--pg-ps-light) !important;
 }
-/* === FIN PALETA AZUL MORADO PG === */
+/* === FIN PALETA PS XBOX PG === */
