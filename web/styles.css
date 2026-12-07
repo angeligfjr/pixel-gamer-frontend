@@ -174,3 +174,90 @@ footer { text-align: center; padding: 1.6rem; color: #71717a; font-size: 0.85rem
   flex: 1;
   cursor: pointer;
 }
+
+/* === CARRUSEL ENEBA VITRINA === */
+.vitrina-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.vitrina-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.vitrina-arrow:hover {
+  background: rgba(229, 9, 20, 0.35);
+  border-color: #ff5a60;
+  transform: scale(1.06);
+}
+#vitrina-grid.vitrina-grid {
+  display: flex !important;
+  flex-direction: row !important;
+  grid-template-columns: none !important;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding: 8px 2px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 90, 96, 0.55) rgba(255, 255, 255, 0.06);
+}
+#vitrina-grid.vitrina-grid::-webkit-scrollbar {
+  height: 7px;
+}
+#vitrina-grid.vitrina-grid::-webkit-scrollbar-thumb {
+  background: rgba(255, 90, 96, 0.55);
+  border-radius: 999px;
+}
+#vitrina-grid .vitrina-card {
+  flex: 0 0 245px;
+  scroll-snap-align: start;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+#vitrina-grid .vitrina-card:hover,
+#vitrina-grid .vitrina-card:focus-within {
+  transform: translateY(-6px);
+  border-color: rgba(255, 212, 59, 0.75);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55);
+}
+#vitrina-grid .vitrina-card img {
+  transition: transform 0.25s ease;
+}
+#vitrina-grid .vitrina-card:hover img {
+  transform: scale(1.04);
+}
+#vitrina-grid .vitrina-actions {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 0;
+  transition: max-height 0.25s ease, opacity 0.22s ease, margin-top 0.22s ease;
+}
+#vitrina-grid .vitrina-card:hover .vitrina-actions,
+#vitrina-grid .vitrina-card:focus-within .vitrina-actions {
+  max-height: 110px;
+  opacity: 1;
+  margin-top: 6px;
+}
+@media (hover: none) {
+  #vitrina-grid .vitrina-actions {
+    max-height: 110px;
+    opacity: 1;
+    margin-top: 6px;
+  }
+}
+/* === FIN CARRUSEL ENEBA VITRINA === */

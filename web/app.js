@@ -337,3 +337,45 @@ document.addEventListener("DOMContentLoaded", renderVitrinaEspeciales);
 if (document.readyState !== "loading") {
   renderVitrinaEspeciales();
 }
+
+// === CARRUSEL ENEBA FLECHAS ===
+(function() {
+  function conectarFlechasCarrusel() {
+    var grid = document.getElementById("vitrina-grid");
+    var prev = document.getElementById("vitrina-prev");
+    var next = document.getElementById("vitrina-next");
+    if (!grid) return;
+
+    var cards = grid.querySelectorAll(".vitrina-card");
+    cards.forEach(function(card) {
+      if (!card.hasAttribute("tabindex")) {
+        card.setAttribute("tabindex", "0");
+      }
+    });
+
+    if (prev && !prev.dataset.carruselBound) {
+      prev.dataset.carruselBound = "1";
+      prev.addEventListener("click", function() {
+        grid.scrollBy({ left: -520, behavior: "smooth" });
+      });
+    }
+
+    if (next && !next.dataset.carruselBound) {
+      next.dataset.carruselBound = "1";
+      next.addEventListener("click", function() {
+        grid.scrollBy({ left: 520, behavior: "smooth" });
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function() {
+      conectarFlechasCarrusel();
+      setTimeout(conectarFlechasCarrusel, 150);
+    });
+  } else {
+    conectarFlechasCarrusel();
+    setTimeout(conectarFlechasCarrusel, 150);
+  }
+})();
+// === FIN CARRUSEL ENEBA FLECHAS ===
