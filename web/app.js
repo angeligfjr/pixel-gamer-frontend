@@ -426,3 +426,88 @@ if (document.readyState !== "loading") {
   }
 })();
 // === FIN ATAJOS BARRA SUPERIOR ===
+
+// === OFERTAS PRECIO ANTERIOR Y DESCUENTO ===
+(function() {
+  function formatearCOP(num) {
+    return "$" + Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " COP";
+  }
+
+  function aplicarPreciosOferta() {
+    var sec = document.getElementById("vitrina-especiales");
+    if (!sec) {
+      var headings = document.querySelectorAll("h1, h2, h3, h4");
+      for (var i = 0; i < headings.length; i++) {
+        if ((headings[i].textContent || "").indexOf("Ofertas y Ediciones Especiales") !== -1) {
+          sec = headings[i].closest("section") || headings[i].parentElement;
+          break;
+        }
+      }
+    }
+    if (!sec) return;
+
+    var candidatos = sec.querySelectorAll("article, .card, .producto, .item, [class*='card'], [class*='item'], div");
+    candidatos.forEach(function(el) {
+      if (el.dataset.pgPriceDone === "1") return;
+      if (el.querySelector(".pg-price-wrap")) return;
+
+      // Buscar nodos de texto o elementos cortos que contengan COP y $
+      var nodos = el.querySelectorAll("p, span, strong, b, div, small");
+      for (var j = 0; j < nodos.length; j++) {
+        var n = nodos[j];
+        if (n.children.length > 0) continue;
+        var txt = (n.textContent || "").trim();
+        if (txt.indexOf("COP") !== -1 && txt.indexOf("$") !== -1 && txt.length < 35) {
+          var digitos = txt.replace(/[^0-9]/g, "");
+          var precioActual = parseInt(digitos, 10);
+          if (!precioActual || precioActual < 1000) continue;
+
+          // Precio anterior aproximado (+20% redondeado a miles) y descuento visible
+          var pct = 20;
+          var precioAnterior = Math.round((precioActual / (1 - pct / 100)) / 1000) * 1000;
+          if (precioAnterior <= precioActual) {
+            precioAnterior = precioActual + 40000;
+          }
+
+          var wrap = document.createElement("div");
+          wrap.className = "pg-price-wrap";
+
+          var oldEl = document.createElement("span");
+          oldEl.className = "pg-price-old";
+          oldEl.textContent = formatearCOP(precioAnterior);
+
+          var saleEl = document.createElement("span");
+          saleEl.className = "pg-price-sale";
+          saleEl.textContent = formatearCOP(precioActual);
+
+          var tagEl = document.createElement("span");
+          tagEl.className = "pg-discount-tag";
+          tagEl.textContent = "-" + pct + "%";
+
+          wrap.appendChild(oldEl);
+          wrap.appendChild(saleEl);
+          wrap.appendChild(tagEl);
+
+          n.replaceWith(wrap);
+          el.dataset.pgPriceDone = "1";
+          break;
+        }
+      }
+    });
+  }
+
+  function iniciarOfertas() {
+    aplicarPreciosOferta();
+    var obs = new MutationObserver(function() {
+      aplicarPreciosOferta();
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", iniciarOfertas);
+  } else {
+    iniciarOfertas();
+  }
+})();
+// === FIN OFERTAS PRECIO ANTERIOR Y DESCUENTO ===

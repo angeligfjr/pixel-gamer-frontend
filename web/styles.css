@@ -578,3 +578,32 @@ html, body {
   object-position: center 35% !important;
 }
 /* === FIN BANNER IMAGEN PUNTA A PUNTA === */
+
+/* === OFERTAS PRECIO ANTERIOR Y DESCUENTO === */
+.pg-price-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 6px;
+}
+.pg-price-old {
+  font-size: 0.82rem;
+  color: #9aa7b8;
+  text-decoration: line-through;
+}
+.pg-price-sale {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #38d942;
+}
+.pg-discount-tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(94, 200, 255, 0.14);
+  color: #5ec8ff;
+  border: 1px solid rgba(94, 200, 255, 0.4);
+}
+/* === FIN OFERTAS PRECIO ANTERIOR Y DESCUENTO === */
