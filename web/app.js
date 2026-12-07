@@ -545,16 +545,54 @@ if (document.readyState !== "loading") {
 
 // === NOTIFICACION CORREO ORDEN ===
 (function() {
+  var ultimoDetalleCache = [];
+
+  function capturarItemsActivos() {
+    var items = [];
+    var filas = document.querySelectorAll("#carrito li, #carrito tr, .carrito-item, .cart-item, [class*='cart'] li, [class*='carrito'] li");
+    filas.forEach(function(el) {
+      var txt = (el.textContent || "").replace(/\s+/g, " ").trim();
+      var low = txt.toLowerCase();
+      if (
+        txt &&
+        txt.length > 2 &&
+        low.indexOf("vaciar") === -1 &&
+        low.indexOf("carrito está vacío") === -1 &&
+        low.indexOf("carrito esta vacio") === -1 &&
+        low.indexOf("total a pagar") === -1
+      ) {
+        items.push(txt);
+      }
+    });
+    if (items.length > 0) {
+      ultimoDetalleCache = items;
+    }
+    return items.length > 0 ? items : ultimoDetalleCache;
+  }
+
   function obtenerCorreo() {
-    var inputs = document.querySelectorAll("input");
+    var inputs = document.querySelectorAll("input, textarea");
     for (var i = 0; i < inputs.length; i++) {
       var ph = (inputs[i].placeholder || "").toLowerCase();
       var tp = (inputs[i].type || "").toLowerCase();
       var nm = (inputs[i].name || "").toLowerCase();
       var id = (inputs[i].id || "").toLowerCase();
-      if (tp === "email" || ph.indexOf("correo") !== -1 || ph.indexOf("email") !== -1 || nm.indexOf("correo") !== -1 || id.indexOf("correo") !== -1) {
-        return (inputs[i].value || "").trim();
+      var lbl = (inputs[i].getAttribute("aria-label") || "").toLowerCase();
+      if (
+        tp === "email" ||
+        ph.indexOf("correo") !== -1 || ph.indexOf("email") !== -1 ||
+        nm.indexOf("correo") !== -1 || nm.indexOf("email") !== -1 ||
+        id.indexOf("correo") !== -1 || id.indexOf("email") !== -1 ||
+        lbl.indexOf("correo") !== -1 || lbl.indexOf("email") !== -1
+      ) {
+        var val = (inputs[i].value || "").trim();
+        if (val) return val;
       }
+    }
+    // Respaldo: buscar cualquier input con '@'
+    for (var j = 0; j < inputs.length; j++) {
+      var v = (inputs[j].value || "").trim();
+      if (v.indexOf("@") !== -1 && v.indexOf(".") !== -1) return v;
     }
     return "";
   }
@@ -572,33 +610,22 @@ if (document.readyState !== "loading") {
     return "";
   }
 
-  function obtenerItemsCarrito() {
-    var items = [];
-    var filas = document.querySelectorAll("#carrito li, #carrito tr, .carrito-item, .cart-item, [class*='cart'] li, [class*='carrito'] li");
-    filas.forEach(function(el) {
-      var txt = (el.textContent || "").replace(/\s+/g, " ").trim();
-      if (txt && txt.length > 2 && txt.toLowerCase().indexOf("vaciar") === -1 && txt.toLowerCase().indexOf("total") !== 0) {
-        items.push(txt);
-      }
-    });
-    return items;
-  }
-
   function mostrarComprobanteCorreo() {
     var correo = obtenerCorreo();
     var nombre = obtenerNombre();
     var bodyText = document.body.innerText || "";
-    var matchOrden = bodyText.match(/Orden\s+([A-Z0-9-]+)/i);
+
+    // Buscar específicamente código tipo PG-123456
+    var matchPG = bodyText.match(/\b(PG-\d+)\b/i);
     var matchTotal = bodyText.match(/Total[:\s]+(\$[\d.,]+\s*COP)/i);
 
-    if (!matchOrden && !correo) return;
+    if (!matchPG && !matchTotal && !correo) return;
 
-    var ordenCodigo = matchOrden ? matchOrden[1] : "PG-ORDEN";
+    var ordenCodigo = matchPG ? matchPG[1].toUpperCase() : "ORDEN REGISTRADA";
     var totalTexto = matchTotal ? matchTotal[1] : "Ver resumen";
-    var items = obtenerItemsCarrito();
-    var detalleArticulos = items.length ? items.join(" | ") : "Articulos seleccionados en el carrito";
+    var items = capturarItemsActivos();
+    var detalleArticulos = items.length ? items.join(" | ") : "Artículos incluidos en la orden";
 
-    var destino = correo || "sin correo ingresado";
     var boxId = "pg-email-notificacion";
     var box = document.getElementById(boxId);
 
@@ -609,7 +636,8 @@ if (document.readyState !== "loading") {
       var buttons = document.querySelectorAll("button");
       var targetParent = null;
       for (var i = 0; i < buttons.length; i++) {
-        if ((buttons[i].textContent || "").toLowerCase().indexOf("generar orden") !== -1) {
+        var t = (buttons[i].textContent || "").toLowerCase();
+        if (t.indexOf("generar orden") !== -1 || t.indexOf("generar pedido") !== -1) {
           targetParent = buttons[i].parentElement;
           break;
         }
@@ -622,8 +650,8 @@ if (document.readyState !== "loading") {
     }
 
     var estadoCorreo = correo
-      ? ("Notificación preparada para <strong>" + correo + "</strong>")
-      : "Ingresa un correo electrónico para enviar el comprobante";
+      ? ("Notificación lista para <strong>" + correo + "</strong>")
+      : "No se detectó correo en el campo (escribe tu correo antes de generar)";
 
     box.innerHTML =
       "<div class='pg-email-title'>" + estadoCorreo + "</div>" +
@@ -631,7 +659,6 @@ if (document.readyState !== "loading") {
       "<div class='pg-email-line'><span>Detalle:</span> " + detalleArticulos + "</div>" +
       "<div class='pg-email-line'><span>Valor:</span> <b class='pg-email-total'>" + totalTexto + "</b></div>";
 
-    // Gancho listo para backend futuro (no rompe si no existe endpoint)
     if (correo && window.fetch) {
       try {
         fetch("/api/notificar-orden", {
@@ -653,8 +680,12 @@ if (document.readyState !== "loading") {
     var btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
     if (!btn) return;
     var txt = (btn.textContent || "").toLowerCase();
-    if (txt.indexOf("generar orden") !== -1) {
-      setTimeout(mostrarComprobanteCorreo, 180);
+    if (txt.indexOf("agregar") !== -1) {
+      setTimeout(capturarItemsActivos, 120);
+    }
+    if (txt.indexOf("generar orden") !== -1 || txt.indexOf("generar pedido") !== -1) {
+      capturarItemsActivos();
+      setTimeout(mostrarComprobanteCorreo, 220);
     }
   });
 })();
