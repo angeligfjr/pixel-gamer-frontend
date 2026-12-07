@@ -428,3 +428,117 @@ header h1,
   border-color: var(--pg-blue-light) !important;
 }
 /* === FIN PALETA PS XBOX PG === */
+
+/* === MITAD AZUL CLARO MITAD VERDE XBOX === */
+/* Banner principal dividido mitad azul claro y mitad verde Xbox */
+main > section:first-of-type,
+.hero,
+.hero-banner,
+section[class*="hero" i],
+section[class*="banner" i] {
+  background: linear-gradient(
+    115deg,
+    rgba(94, 200, 255, 0.16) 0%,
+    rgba(12, 18, 28, 0.96) 48%,
+    rgba(16, 124, 16, 0.20) 52%,
+    rgba(56, 217, 66, 0.14) 100%
+  ) !important;
+  border: 1px solid rgba(94, 200, 255, 0.25) !important;
+}
+
+/* Etiqueta superior del banner en azul claro */
+main > section:first-of-type span[class*="badge" i],
+main > section:first-of-type span[class*="pill" i],
+main > section:first-of-type span[class*="tag" i],
+main > section:first-of-type .kicker,
+.hero-badge {
+  background: rgba(94, 200, 255, 0.16) !important;
+  color: #5ec8ff !important;
+  border: 1px solid rgba(94, 200, 255, 0.4) !important;
+}
+
+/* Cajas de metricas / estadisticas: primeras en azul claro, siguientes en verde Xbox */
+main > section:first-of-type [class*="stat" i]:nth-child(1),
+main > section:first-of-type [class*="card" i]:nth-child(1),
+main > section:first-of-type .grid > div:nth-child(1) {
+  background: #0b131f !important;
+  border-color: rgba(94, 200, 255, 0.35) !important;
+}
+main > section:first-of-type [class*="stat" i]:nth-child(1) *,
+main > section:first-of-type [class*="card" i]:nth-child(1) *,
+main > section:first-of-type .grid > div:nth-child(1) * {
+  color: #5ec8ff !important;
+}
+
+main > section:first-of-type [class*="stat" i]:nth-child(3),
+main > section:first-of-type [class*="card" i]:nth-child(3),
+main > section:first-of-type .grid > div:nth-child(3) {
+  background: #09150b !important;
+  border-color: rgba(56, 217, 66, 0.35) !important;
+}
+main > section:first-of-type [class*="stat" i]:nth-child(3) *,
+main > section:first-of-type [class*="card" i]:nth-child(3) *,
+main > section:first-of-type .grid > div:nth-child(3) * {
+  color: #38d942 !important;
+}
+
+main > section:first-of-type [class*="stat" i]:nth-child(2),
+main > section:first-of-type [class*="card" i]:nth-child(2),
+main > section:first-of-type .grid > div:nth-child(2) {
+  background: linear-gradient(90deg, rgba(94, 200, 255, 0.12), rgba(56, 217, 66, 0.12)) !important;
+  border-color: rgba(94, 200, 255, 0.28) !important;
+}
+
+/* Botones principales del banner: primer boton azul claro, segundo borde verde Xbox */
+main > section:first-of-type a[class*="btn" i]:first-of-type,
+main > section:first-of-type button[class*="btn" i]:first-of-type,
+main > section:first-of-type .btn-primary {
+  background: linear-gradient(135deg, #2ca9eb, #5ec8ff) !important;
+  color: #050a10 !important;
+  border-color: #5ec8ff !important;
+  font-weight: 700 !important;
+}
+
+main > section:first-of-type a[class*="btn" i]:nth-of-type(2),
+main > section:first-of-type button[class*="btn" i]:nth-of-type(2),
+main > section:first-of-type .btn-secondary {
+  background: rgba(16, 124, 16, 0.14) !important;
+  color: #38d942 !important;
+  border-color: rgba(56, 217, 66, 0.55) !important;
+}
+
+/* Barra superior: estado en azul claro y carrito en verde Xbox */
+header button[class*="status" i],
+header span[class*="status" i],
+header .status-badge,
+header .badge-status,
+header [id*="status" i] {
+  background: rgba(94, 200, 255, 0.12) !important;
+  color: #5ec8ff !important;
+  border-color: rgba(94, 200, 255, 0.45) !important;
+}
+
+header button[id*="cart" i],
+header button[class*="cart" i],
+header .btn-cart,
+header #btn-carrito,
+header [data-cart] {
+  background: linear-gradient(135deg, #107c10, #38d942) !important;
+  color: #061208 !important;
+  border-color: #38d942 !important;
+  font-weight: 800 !important;
+}
+
+/* Cualquier otro boton rojo residual en la pagina */
+button[style*="background"],
+a[style*="background"] {
+  border-radius: 8px;
+}
+.btn-danger,
+.badge-danger,
+[class*="danger" i] {
+  background: linear-gradient(135deg, #2ca9eb, #107c10) !important;
+  color: #ffffff !important;
+  border-color: #5ec8ff !important;
+}
+/* === FIN MITAD AZUL CLARO MITAD VERDE XBOX === */
