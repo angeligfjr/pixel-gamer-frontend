@@ -426,30 +426,3 @@ if (document.readyState !== "loading") {
   }
 })();
 // === FIN ATAJOS BARRA SUPERIOR ===
-
-// === HERO ENEBA ACCIONES ===
-(function() {
-  function vincularHeroEneba() {
-    var tarjetas = document.querySelectorAll("[data-hero-sku]");
-    tarjetas.forEach(function(el) {
-      if (el.dataset.heroBound) return;
-      el.dataset.heroBound = "1";
-      el.addEventListener("click", function() {
-        var sku = el.getAttribute("data-hero-sku");
-        if (sku && typeof verDetalle === "function") {
-          verDetalle(sku);
-        } else {
-          var vitrina = document.getElementById("vitrina-especiales");
-          if (vitrina) vitrina.scrollIntoView({ behavior: "smooth" });
-        }
-      });
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", vincularHeroEneba);
-  } else {
-    vincularHeroEneba();
-  }
-})();
-// === FIN HERO ENEBA ACCIONES ===
