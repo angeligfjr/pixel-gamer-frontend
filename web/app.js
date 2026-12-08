@@ -715,3 +715,338 @@ if (document.readyState !== "loading") {
   });
 })();
 // === FIN NOTIFICACION CORREO ORDEN ===
+
+// === AUTH Y CRUD POSTGRES ===
+(function() {
+  var STORAGE_KEY = "pg_sesion_usuario";
+  var usuarioActual = null;
+
+  try {
+    usuarioActual = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+  } catch (e) {
+    usuarioActual = null;
+  }
+
+  function guardarSesion(u) {
+    usuarioActual = u;
+    try {
+      if (u) localStorage.setItem(STORAGE_KEY, JSON.stringify(u));
+      else localStorage.removeItem(STORAGE_KEY);
+    } catch (e) {}
+    renderizarPanel();
+  }
+
+  function crearEstilos() {
+    if (document.getElementById("pg-auth-crud-styles")) return;
+    var st = document.createElement("style");
+    st.id = "pg-auth-crud-styles";
+    st.textContent = `
+      #pg-account-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: #0d131a;
+        border: 1px solid #1f3347;
+        border-radius: 10px;
+        padding: 10px 14px;
+        margin: 14px auto;
+        max-width: 1200px;
+        color: #e6edf3;
+        font-family: inherit;
+      }
+      #pg-account-bar button, #pg-auth-crud-panel button {
+        background: #107c10;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        padding: 7px 12px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      #pg-account-bar button.sec, #pg-auth-crud-panel button.sec {
+        background: #1b3a57;
+      }
+      #pg-auth-crud-panel button.del {
+        background: #8b1e24;
+      }
+      #pg-auth-crud-panel {
+        display: none;
+        background: #0d131a;
+        border: 1px solid #1f3347;
+        border-radius: 10px;
+        padding: 16px;
+        margin: 12px auto;
+        max-width: 1200px;
+        color: #e6edf3;
+      }
+      .pg-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+      }
+      .pg-box {
+        background: #121b24;
+        border: 1px solid #22384d;
+        border-radius: 8px;
+        padding: 12px;
+      }
+      .pg-box input, .pg-box select {
+        width: 100%;
+        box-sizing: border-box;
+        margin: 6px 0;
+        padding: 8px;
+        border-radius: 6px;
+        border: 1px solid #2d4963;
+        background: #0a0f14;
+        color: #fff;
+      }
+      .pg-msg {
+        margin-top: 8px;
+        font-size: 0.92rem;
+        color: #4ade80;
+      }
+      .pg-err {
+        color: #f87171;
+      }
+      table.pg-crud-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        font-size: 0.92rem;
+      }
+      table.pg-crud-table th, table.pg-crud-table td {
+        border-bottom: 1px solid #22384d;
+        padding: 8px 6px;
+        text-align: left;
+      }
+    `;
+    document.head.appendChild(st);
+  }
+
+  function cargarProductosDB() {
+    var tbody = document.getElementById("pg-crud-tbody");
+    if (!tbody) return;
+    fetch("/api/productos")
+      .then(function(r) { return r.json(); })
+      .then(function(rows) {
+        if (!Array.isArray(rows)) return;
+        tbody.innerHTML = "";
+        rows.forEach(function(p) {
+          var tr = document.createElement("tr");
+          tr.innerHTML =
+            "<td>" + p.id + "</td>" +
+            "<td>" + (p.sku || "") + "</td>" +
+            "<td>" + p.nombre + "</td>" +
+            "<td>$" + Number(p.precio).toLocaleString("es-CO") + "</td>" +
+            "<td>" + p.stock + "</td>" +
+            "<td>" +
+              "<button type='button' class='sec' data-edit='" + p.id + "' data-nombre='" + encodeURIComponent(p.nombre) + "' data-precio='" + p.precio + "' data-stock='" + p.stock + "'>Editar</button> " +
+              "<button type='button' class='del' data-del='" + p.id + "'>Borrar</button>" +
+            "</td>";
+          tbody.appendChild(tr);
+        });
+      })
+      .catch(function() {});
+  }
+
+  function renderizarPanel() {
+    crearEstilos();
+    var bar = document.getElementById("pg-account-bar");
+    var panel = document.getElementById("pg-auth-crud-panel");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "pg-account-bar";
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.id = "pg-auth-crud-panel";
+      bar.insertAdjacentElement("afterend", panel);
+    }
+
+    if (usuarioActual) {
+      bar.innerHTML =
+        "<div>Sesión activa: <strong>" + usuarioActual.nombre_completo + "</strong> (" + usuarioActual.correo + ")</div>" +
+        "<div>" +
+          "<button type='button' id='pg-btn-toggle-panel'>CRUD Productos (PostgreSQL)</button> " +
+          "<button type='button' class='sec' id='pg-btn-logout'>Cerrar sesión</button>" +
+        "</div>";
+    } else {
+      bar.innerHTML =
+        "<div>Cuenta de usuario y catálogo en <strong>PostgreSQL</strong></div>" +
+        "<div><button type='button' id='pg-btn-toggle-panel'>Iniciar sesión / Registrarse / CRUD</button></div>";
+    }
+
+    panel.innerHTML =
+      "<div class='pg-grid-2'>" +
+        "<div class='pg-box'>" +
+          "<h3>Iniciar sesión</h3>" +
+          "<input id='pg-login-correo' type='email' placeholder='Correo electrónico'>" +
+          "<input id='pg-login-pass' type='password' placeholder='Contraseña'>" +
+          "<button type='button' id='pg-btn-login'>Entrar</button>" +
+          "<div id='pg-auth-msg' class='pg-msg'></div>" +
+        "</div>" +
+        "<div class='pg-box'>" +
+          "<h3>Registrarse (guarda en PostgreSQL)</h3>" +
+          "<input id='pg-reg-nombre' type='text' placeholder='Nombre completo'>" +
+          "<input id='pg-reg-correo' type='email' placeholder='Correo electrónico'>" +
+          "<input id='pg-reg-ciudad' type='text' placeholder='Ciudad (ej. Pamplona)'>" +
+          "<input id='pg-reg-pass' type='password' placeholder='Contraseña'>" +
+          "<button type='button' id='pg-btn-register'>Crear cuenta</button>" +
+        "</div>" +
+      "</div>" +
+      "<div class='pg-box' style='margin-top:14px;'>" +
+        "<h3>CRUD de Productos (PostgreSQL)</h3>" +
+        "<input id='pg-prod-id' type='hidden'>" +
+        "<div class='pg-grid-2'>" +
+          "<input id='pg-prod-nombre' type='text' placeholder='Nombre del producto'>" +
+          "<input id='pg-prod-precio' type='number' placeholder='Precio (ej. 180000)'>" +
+          "<input id='pg-prod-stock' type='number' placeholder='Stock (ej. 10)'>" +
+          "<input id='pg-prod-sku' type='text' placeholder='SKU (opcional)'>" +
+        "</div>" +
+        "<button type='button' id='pg-btn-save-prod'>Guardar producto</button> " +
+        "<button type='button' class='sec' id='pg-btn-clear-prod'>Limpiar</button>" +
+        "<div id='pg-crud-msg' class='pg-msg'></div>" +
+        "<table class='pg-crud-table'>" +
+          "<thead><tr><th>ID</th><th>SKU</th><th>Nombre</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr></thead>" +
+          "<tbody id='pg-crud-tbody'></tbody>" +
+        "</table>" +
+      "</div>";
+
+    cargarProductosDB();
+  }
+
+  document.addEventListener("click", function(ev) {
+    var t = ev.target;
+    if (!t) return;
+
+    if (t.id === "pg-btn-toggle-panel") {
+      var p = document.getElementById("pg-auth-crud-panel");
+      if (p) p.style.display = (p.style.display === "block") ? "none" : "block";
+    }
+
+    if (t.id === "pg-btn-logout") {
+      guardarSesion(null);
+    }
+
+    if (t.id === "pg-btn-register") {
+      var nombre = document.getElementById("pg-reg-nombre").value.trim();
+      var correo = document.getElementById("pg-reg-correo").value.trim();
+      var ciudad = document.getElementById("pg-reg-ciudad").value.trim();
+      var password = document.getElementById("pg-reg-pass").value;
+      var msg = document.getElementById("pg-auth-msg");
+
+      fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nombre_completo: nombre, correo: correo, ciudad: ciudad, password: password })
+      })
+        .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
+        .then(function(res) {
+          if (!res.ok) {
+            msg.className = "pg-msg pg-err";
+            msg.textContent = res.d.error || "No se pudo registrar.";
+            return;
+          }
+          msg.className = "pg-msg";
+          msg.textContent = "Usuario registrado en PostgreSQL: " + res.d.usuario.correo;
+          guardarSesion(res.d.usuario);
+        })
+        .catch(function() {
+          msg.className = "pg-msg pg-err";
+          msg.textContent = "Error de conexión con la API.";
+        });
+    }
+
+    if (t.id === "pg-btn-login") {
+      var lCorreo = document.getElementById("pg-login-correo").value.trim();
+      var lPass = document.getElementById("pg-login-pass").value;
+      var lMsg = document.getElementById("pg-auth-msg");
+
+      fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ correo: lCorreo, password: lPass })
+      })
+        .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
+        .then(function(res) {
+          if (!res.ok) {
+            lMsg.className = "pg-msg pg-err";
+            lMsg.textContent = res.d.error || "Credenciales inválidas.";
+            return;
+          }
+          lMsg.className = "pg-msg";
+          lMsg.textContent = "Bienvenido, " + res.d.usuario.nombre_completo;
+          guardarSesion(res.d.usuario);
+        })
+        .catch(function() {
+          lMsg.className = "pg-msg pg-err";
+          lMsg.textContent = "Error de conexión con la API.";
+        });
+    }
+
+    if (t.id === "pg-btn-save-prod") {
+      var pid = document.getElementById("pg-prod-id").value;
+      var pNombre = document.getElementById("pg-prod-nombre").value.trim();
+      var pPrecio = document.getElementById("pg-prod-precio").value;
+      var pStock = document.getElementById("pg-prod-stock").value;
+      var pSku = document.getElementById("pg-prod-sku").value.trim();
+      var cMsg = document.getElementById("pg-crud-msg");
+
+      var url = pid ? ("/api/productos/" + pid) : "/api/productos";
+      var method = pid ? "PUT" : "POST";
+
+      fetch(url, {
+        method: method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nombre: pNombre, precio: pPrecio, stock: pStock, sku: pSku })
+      })
+        .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, d: d }; }); })
+        .then(function(res) {
+          if (!res.ok) {
+            cMsg.className = "pg-msg pg-err";
+            cMsg.textContent = res.d.error || "Error guardando producto.";
+            return;
+          }
+          cMsg.className = "pg-msg";
+          cMsg.textContent = pid ? "Producto actualizado en PostgreSQL." : "Producto creado en PostgreSQL.";
+          document.getElementById("pg-prod-id").value = "";
+          document.getElementById("pg-prod-nombre").value = "";
+          document.getElementById("pg-prod-precio").value = "";
+          document.getElementById("pg-prod-stock").value = "";
+          document.getElementById("pg-prod-sku").value = "";
+          cargarProductosDB();
+        });
+    }
+
+    if (t.id === "pg-btn-clear-prod") {
+      document.getElementById("pg-prod-id").value = "";
+      document.getElementById("pg-prod-nombre").value = "";
+      document.getElementById("pg-prod-precio").value = "";
+      document.getElementById("pg-prod-stock").value = "";
+      document.getElementById("pg-prod-sku").value = "";
+    }
+
+    if (t.getAttribute && t.getAttribute("data-edit")) {
+      document.getElementById("pg-prod-id").value = t.getAttribute("data-edit");
+      document.getElementById("pg-prod-nombre").value = decodeURIComponent(t.getAttribute("data-nombre") || "");
+      document.getElementById("pg-prod-precio").value = t.getAttribute("data-precio") || "";
+      document.getElementById("pg-prod-stock").value = t.getAttribute("data-stock") || "";
+    }
+
+    if (t.getAttribute && t.getAttribute("data-del")) {
+      var delId = t.getAttribute("data-del");
+      fetch("/api/productos/" + delId, { method: "DELETE" })
+        .then(function() { cargarProductosDB(); });
+    }
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderizarPanel);
+  } else {
+    renderizarPanel();
+  }
+})();
+// === FIN AUTH Y CRUD POSTGRES ===
